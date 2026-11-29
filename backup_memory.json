@@ -10,6 +10,150 @@
     "headerURL": "https://ashtemobile.site/logo.png",
     "apps": [
         {
+            "id": 1256754890,
+            "name": "Mech Arena - Shooting Game",
+            "version": "3.496.00",
+            "size": 165283813,
+            "icon": "img/mecharenashootinggame.jpg",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/mecharenashootinggame.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/mecharenashootinggame.ipa",
+            "bundleIdentifier": "com.plarium.mechlegion",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "- Never Stop Shooting - Use with RPGs for best result.\n- Enemy Always Visible\n- 65K Ammo - Shoot until you have 65K ammo then disable this.",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/mecharenashootinggame.jpg",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mecharenashootinggame_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mecharenashootinggame_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mecharenashootinggame_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mecharenashootinggame_screen_4.jpg"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mecharenashootinggame_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mecharenashootinggame_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mecharenashootinggame_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mecharenashootinggame_screen_4.jpg"
+            ],
+            "versions": [
+                {
+                    "version": "3.496.00",
+                    "date": "2026-11-29T16:52:24+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/mecharenashootinggame.ipa",
+                    "size": 165283813,
+                    "buildVersion": null,
+                    "minOSVersion": "15.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mecharenashootinggame_screen_1.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mecharenashootinggame_screen_2.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mecharenashootinggame_screen_3.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mecharenashootinggame_screen_4.jpg"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 1586285255,
+            "name": "Hunters Origin",
+            "version": "2.0.14",
+            "size": 190854159,
+            "icon": "img/huntersorigin.jpg",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/huntersorigin.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/huntersorigin.ipa",
+            "bundleIdentifier": "com.hunters.legacy",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "- Damage Multiplier\r\n- Defence Multiplier\r\n- Gold Modifier\r\n- Diamonds Modifier\r\n- Seasonal Points Modifier\r\n- Speed Multiplier\r\n- VIP Enabled\r\n- Premium Pass Enabled\r\n- No Clip\r\n- Cheat Mode\r\n- Skip Tutorial",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/huntersorigin.jpg",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_4.jpg"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_4.jpg"
+            ],
+            "versions": [
+                {
+                    "version": "2.0.14",
+                    "date": "2026-11-29T16:52:21+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/huntersorigin.ipa",
+                    "size": 190854159,
+                    "buildVersion": null,
+                    "minOSVersion": "15.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_1.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_2.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_3.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_4.jpg"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 1602228988,
+            "name": "Penguin Isle",
+            "version": "1.102.0",
+            "size": 223432766,
+            "icon": "img/penguinisle.jpg",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/penguinisle.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/penguinisle.ipa",
+            "bundleIdentifier": "com.fantome.penguinsisle",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "- Freeze Currencies",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/penguinisle.jpg",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_4.jpg"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_4.jpg"
+            ],
+            "versions": [
+                {
+                    "version": "1.102.0",
+                    "date": "2026-11-29T16:52:18+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/penguinisle.ipa",
+                    "size": 223432766,
+                    "buildVersion": null,
+                    "minOSVersion": "15.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_1.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_2.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_3.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_4.jpg"
+                    ]
+                }
+            ]
+        },
+        {
             "id": 1292239501,
             "name": "Last Asylum: Plague",
             "version": "1.0.76",
@@ -188212,54 +188356,6 @@
             ]
         },
         {
-            "id": 1602228988,
-            "name": "Penguin Isle",
-            "version": "1.101.1",
-            "size": 521514933,
-            "icon": "img/penguinisle.jpg",
-            "badge": "",
-            "type": "games",
-            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/penguinisle.ipa",
-            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/penguinisle.ipa",
-            "bundleIdentifier": "com.fantome.penguinsisle",
-            "marketplaceID": "",
-            "developerName": "AshteMobile",
-            "subtitle": "Awesome App",
-            "localizedDescription": "- Freeze Currencies",
-            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/penguinisle.jpg",
-            "tintColor": "#04ecfc",
-            "category": "games",
-            "screenshotURLs": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_1.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_2.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_3.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_4.jpg"
-            ],
-            "screenshots": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_1.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_2.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_3.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_4.jpg"
-            ],
-            "versions": [
-                {
-                    "version": "1.101.1",
-                    "date": "2026-11-09T05:10:22+00:00",
-                    "localizedDescription": null,
-                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/penguinisle.ipa",
-                    "size": 521514933,
-                    "buildVersion": null,
-                    "minOSVersion": "10.0",
-                    "screenshots": [
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_1.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_2.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_3.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/penguinisle_screen_4.jpg"
-                    ]
-                }
-            ]
-        },
-        {
             "id": 1904970088,
             "name": "Merge Farm!",
             "version": "3.14.20",
@@ -364724,54 +364820,6 @@
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/monstercountryidletycoon_screen_2.jpg",
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/monstercountryidletycoon_screen_3.jpg",
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/monstercountryidletycoon_screen_4.jpg"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 1586285255,
-            "name": "Hunters Origin",
-            "version": "2.0.11",
-            "size": 176044802,
-            "icon": "img/huntersorigin.jpg",
-            "badge": "",
-            "type": "games",
-            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/huntersorigin.ipa",
-            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/huntersorigin.ipa",
-            "bundleIdentifier": "com.hunters.legacy",
-            "marketplaceID": "",
-            "developerName": "AshteMobile",
-            "subtitle": "Awesome App",
-            "localizedDescription": "- Damage Multiplier\r\n- Defence Multiplier\r\n- Gold Modifier\r\n- Diamonds Modifier\r\n- Seasonal Points Modifier\r\n- Speed Multiplier\r\n- VIP Enabled\r\n- Premium Pass Enabled\r\n- No Clip\r\n- Cheat Mode\r\n- Skip Tutorial",
-            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/huntersorigin.jpg",
-            "tintColor": "#04ecfc",
-            "category": "games",
-            "screenshotURLs": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_1.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_2.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_3.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_4.jpg"
-            ],
-            "screenshots": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_1.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_2.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_3.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_4.jpg"
-            ],
-            "versions": [
-                {
-                    "version": "2.0.11",
-                    "date": "2026-10-26T17:02:44+00:00",
-                    "localizedDescription": null,
-                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/huntersorigin.ipa",
-                    "size": 176044802,
-                    "buildVersion": null,
-                    "minOSVersion": "15.0",
-                    "screenshots": [
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_1.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_2.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_3.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/huntersorigin_screen_4.jpg"
                     ]
                 }
             ]
