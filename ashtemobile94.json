@@ -10,6 +10,438 @@
     "headerURL": "https://ashtemobile.site/logo.png",
     "apps": [
         {
+            "id": 1237386141,
+            "name": "Fountains",
+            "version": "2.1.1",
+            "size": 398491593,
+            "icon": "img/fountains.png",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V5/fountains.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V5/fountains.ipa",
+            "bundleIdentifier": "org.nxnative.010063302712a000",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "Nintendo Switch game\r\n\r\nWorks on iPhone 16 and later models\r\nRequires version 26 or higher",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/fountains.png",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/fountains_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/fountains_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/fountains_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/fountains_screen_4.jpg"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/fountains_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/fountains_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/fountains_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/fountains_screen_4.jpg"
+            ],
+            "versions": [
+                {
+                    "version": "2.1.1",
+                    "date": "2026-12-02T22:29:05+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V5/fountains.ipa",
+                    "size": 398491593,
+                    "buildVersion": null,
+                    "minOSVersion": "26.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/fountains_screen_1.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/fountains_screen_2.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/fountains_screen_3.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/fountains_screen_4.jpg"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 1873831296,
+            "name": "Lord Ambermaze",
+            "version": "1.0.0",
+            "size": 1101336316,
+            "icon": "img/lordambermaze.png",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V5/lordambermaze.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V5/lordambermaze.ipa",
+            "bundleIdentifier": "org.nxnative.0100e89026b82000",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "Nintendo Switch game\r\n\r\nWorks on iPhone 16 and later models\r\nRequires version 26 or higher",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/lordambermaze.png",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/lordambermaze_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/lordambermaze_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/lordambermaze_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/lordambermaze_screen_4.jpg"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/lordambermaze_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/lordambermaze_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/lordambermaze_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/lordambermaze_screen_4.jpg"
+            ],
+            "versions": [
+                {
+                    "version": "1.0.0",
+                    "date": "2026-12-02T22:28:53+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V5/lordambermaze.ipa",
+                    "size": 1101336316,
+                    "buildVersion": null,
+                    "minOSVersion": "26.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/lordambermaze_screen_1.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/lordambermaze_screen_2.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/lordambermaze_screen_3.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/lordambermaze_screen_4.jpg"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 1672738238,
+            "name": "Darts Club: PvP Multiplayer",
+            "version": "7.6.7",
+            "size": 429852630,
+            "icon": "img/dartsclubpvpmultiplayer.jpg",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V5/dartsclubpvpmultiplayer.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V5/dartsclubpvpmultiplayer.ipa",
+            "bundleIdentifier": "com.boombitgames.DartsClub",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "- Unlimited Currencies\n- Debug Menu -> Head into Settings and toggle the DEBUG button.\n-> Add Soft\n-> Add Hard\n-> Add Trophies\n-> Unlock All Parts/Emotes/Vanities/Wild Items\n+ More!",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/dartsclubpvpmultiplayer.jpg",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/dartsclubpvpmultiplayer_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/dartsclubpvpmultiplayer_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/dartsclubpvpmultiplayer_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/dartsclubpvpmultiplayer_screen_4.jpg"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/dartsclubpvpmultiplayer_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/dartsclubpvpmultiplayer_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/dartsclubpvpmultiplayer_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/dartsclubpvpmultiplayer_screen_4.jpg"
+            ],
+            "versions": [
+                {
+                    "version": "7.6.7",
+                    "date": "2026-12-02T22:28:33+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V5/dartsclubpvpmultiplayer.ipa",
+                    "size": 429852630,
+                    "buildVersion": null,
+                    "minOSVersion": "14.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/dartsclubpvpmultiplayer_screen_1.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/dartsclubpvpmultiplayer_screen_2.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/dartsclubpvpmultiplayer_screen_3.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/dartsclubpvpmultiplayer_screen_4.jpg"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 1286298517,
+            "name": "Roadside Empire: Gas station",
+            "version": "1.42.0",
+            "size": 596878114,
+            "icon": "img/roadsideempiregasstation.jpg",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V5/roadsideempiregasstation.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V5/roadsideempiregasstation.ipa",
+            "bundleIdentifier": "com.hybridparking.game",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "- Add infinite gems",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/roadsideempiregasstation.jpg",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_4.jpg"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_4.jpg"
+            ],
+            "versions": [
+                {
+                    "version": "1.42.0",
+                    "date": "2026-12-02T22:28:22+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V5/roadsideempiregasstation.ipa",
+                    "size": 596878114,
+                    "buildVersion": null,
+                    "minOSVersion": "15.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_1.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_2.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_3.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_4.jpg"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 1724949430,
+            "name": "Merge Dragons!",
+            "version": "13.21.0",
+            "size": 456310893,
+            "icon": "img/mergedragons.jpg",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V5/mergedragons.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V5/mergedragons.ipa",
+            "bundleIdentifier": "com.gramgames.mergedragons",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "- Freeze Currencies",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/mergedragons.jpg",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_1.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_2.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_3.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_4.png"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_1.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_2.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_3.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_4.png"
+            ],
+            "versions": [
+                {
+                    "version": "13.21.0",
+                    "date": "2026-12-02T22:28:09+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V5/mergedragons.ipa",
+                    "size": 456310893,
+                    "buildVersion": null,
+                    "minOSVersion": "15.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_1.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_2.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_3.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_4.png"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 1750984112,
+            "name": "Pixel Flow!",
+            "version": "2612.0.0",
+            "size": 654786513,
+            "icon": "img/pixelflow.jpg",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V5/pixelflow.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V5/pixelflow.ipa",
+            "bundleIdentifier": "com.puzzle1studio.ap.lollipopsweetheroesmatch3",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "- Unlimited Boosters\n- Unlimited Lives\n(Increase instead decrease)",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/pixelflow.jpg",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_4.jpg"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_4.jpg"
+            ],
+            "versions": [
+                {
+                    "version": "2612.0.0",
+                    "date": "2026-12-02T22:27:48+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V5/pixelflow.ipa",
+                    "size": 654786513,
+                    "buildVersion": null,
+                    "minOSVersion": "15.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_1.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_2.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_3.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_4.jpg"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 1394046141,
+            "name": "Glory Ages - VIKINGS Action",
+            "version": "0.2.01",
+            "size": 523495598,
+            "icon": "img/gloryagesvikingsaction.jpg",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V5/gloryagesvikingsaction.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V5/gloryagesvikingsaction.ipa",
+            "bundleIdentifier": "com.notriplea.gloryagesvikings",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "- Unlimited Everything -> Earn or spend some. This modifies everything. Currencies, boosters, health, damage, stamina.",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/gloryagesvikingsaction.jpg",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gloryagesvikingsaction_screen_1.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gloryagesvikingsaction_screen_2.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gloryagesvikingsaction_screen_3.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gloryagesvikingsaction_screen_4.png"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gloryagesvikingsaction_screen_1.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gloryagesvikingsaction_screen_2.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gloryagesvikingsaction_screen_3.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gloryagesvikingsaction_screen_4.png"
+            ],
+            "versions": [
+                {
+                    "version": "0.2.01",
+                    "date": "2026-12-02T22:27:35+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V5/gloryagesvikingsaction.ipa",
+                    "size": 523495598,
+                    "buildVersion": null,
+                    "minOSVersion": "15.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gloryagesvikingsaction_screen_1.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gloryagesvikingsaction_screen_2.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gloryagesvikingsaction_screen_3.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gloryagesvikingsaction_screen_4.png"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 1771688035,
+            "name": "Voidpet Dungeon",
+            "version": "5.29.90",
+            "size": 176891886,
+            "icon": "img/voidpetdungeon.jpg",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V5/voidpetdungeon.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V5/voidpetdungeon.ipa",
+            "bundleIdentifier": "com.voidpet.dungeon",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "- Always Crit: your pets always land critical hits\n- Battle Speed Multiplier (1x-10x): speeds up battle animations\n- Debuff Immunity: debuffs don't affect your pets",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/voidpetdungeon.jpg",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_4.jpg"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_4.jpg"
+            ],
+            "versions": [
+                {
+                    "version": "5.29.90",
+                    "date": "2026-12-02T22:27:21+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V5/voidpetdungeon.ipa",
+                    "size": 176891886,
+                    "buildVersion": null,
+                    "minOSVersion": "16.4",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_1.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_2.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_3.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_4.jpg"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 1520546970,
+            "name": "Going Balls",
+            "version": "1.4.40",
+            "size": 474752739,
+            "icon": "img/goingballs.jpg",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V5/goingballs.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V5/goingballs.ipa",
+            "bundleIdentifier": "com.pronetis.ironballride2",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "- Add Currency → boost your in-game resources\n- Developer Menu +10 → access advanced customization options",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/goingballs.jpg",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/goingballs_screen_1.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/goingballs_screen_2.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/goingballs_screen_3.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/goingballs_screen_4.png"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/goingballs_screen_1.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/goingballs_screen_2.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/goingballs_screen_3.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/goingballs_screen_4.png"
+            ],
+            "versions": [
+                {
+                    "version": "1.4.40",
+                    "date": "2026-12-02T22:27:15+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V5/goingballs.ipa",
+                    "size": 474752739,
+                    "buildVersion": null,
+                    "minOSVersion": "15.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/goingballs_screen_1.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/goingballs_screen_2.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/goingballs_screen_3.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/goingballs_screen_4.png"
+                    ]
+                }
+            ]
+        },
+        {
             "id": 1256754890,
             "name": "Mech Arena - Shooting Game",
             "version": "3.496.00",
@@ -9709,54 +10141,6 @@
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/cookieclickers2_screen_2.png",
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/cookieclickers2_screen_3.png",
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/cookieclickers2_screen_4.png"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 1771688035,
-            "name": "Voidpet Dungeon",
-            "version": "5.29.86",
-            "size": 165136800,
-            "icon": "img/voidpetdungeon.jpg",
-            "badge": "",
-            "type": "games",
-            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/voidpetdungeon.ipa",
-            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/voidpetdungeon.ipa",
-            "bundleIdentifier": "com.voidpet.dungeon",
-            "marketplaceID": "",
-            "developerName": "AshteMobile",
-            "subtitle": "Awesome App",
-            "localizedDescription": "- Always Crit: your pets always land critical hits\n- Battle Speed Multiplier (1x-10x): speeds up battle animations\n- Debuff Immunity: debuffs don't affect your pets",
-            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/voidpetdungeon.jpg",
-            "tintColor": "#04ecfc",
-            "category": "games",
-            "screenshotURLs": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_1.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_2.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_3.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_4.jpg"
-            ],
-            "screenshots": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_1.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_2.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_3.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_4.jpg"
-            ],
-            "versions": [
-                {
-                    "version": "5.29.86",
-                    "date": "2026-11-17T23:37:49+00:00",
-                    "localizedDescription": null,
-                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/voidpetdungeon.ipa",
-                    "size": 165136800,
-                    "buildVersion": null,
-                    "minOSVersion": "15.1",
-                    "screenshots": [
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_1.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_2.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_3.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/voidpetdungeon_screen_4.jpg"
                     ]
                 }
             ]
@@ -360664,54 +361048,6 @@
             ]
         },
         {
-            "id": 1750984112,
-            "name": "Pixel Flow!",
-            "version": "0.37.1",
-            "size": 242461426,
-            "icon": "img/pixelflow.jpg",
-            "badge": "",
-            "type": "games",
-            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/pixelflow.ipa",
-            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/pixelflow.ipa",
-            "bundleIdentifier": "com.loomgames.pixelflow",
-            "marketplaceID": "",
-            "developerName": "AshteMobile",
-            "subtitle": "Awesome App",
-            "localizedDescription": "- Unlimited Boosters\n- Unlimited Lives\n(Increase instead decrease)",
-            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/pixelflow.jpg",
-            "tintColor": "#04ecfc",
-            "category": "games",
-            "screenshotURLs": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_1.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_2.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_3.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_4.jpg"
-            ],
-            "screenshots": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_1.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_2.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_3.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_4.jpg"
-            ],
-            "versions": [
-                {
-                    "version": "0.37.1",
-                    "date": "2026-10-27T23:16:58+00:00",
-                    "localizedDescription": null,
-                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/pixelflow.ipa",
-                    "size": 242461426,
-                    "buildVersion": null,
-                    "minOSVersion": "15.0",
-                    "screenshots": [
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_1.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_2.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_3.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pixelflow_screen_4.jpg"
-                    ]
-                }
-            ]
-        },
-        {
             "id": 1453976963,
             "name": "GuanYu Idle",
             "version": "5.370",
@@ -360947,54 +361283,6 @@
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/شعلةدربعقلكيوميا_screen_2.jpg",
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/شعلةدربعقلكيوميا_screen_3.jpg",
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/شعلةدربعقلكيوميا_screen_4.jpg"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 1724949430,
-            "name": "Merge Dragons!",
-            "version": "13.18.3",
-            "size": 244674750,
-            "icon": "img/mergedragons.jpg",
-            "badge": "",
-            "type": "games",
-            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/mergedragons.ipa",
-            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/mergedragons.ipa",
-            "bundleIdentifier": "com.gramgames.mergedragons",
-            "marketplaceID": "",
-            "developerName": "AshteMobile",
-            "subtitle": "Awesome App",
-            "localizedDescription": "- Freeze Currencies",
-            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/mergedragons.jpg",
-            "tintColor": "#04ecfc",
-            "category": "games",
-            "screenshotURLs": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_1.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_2.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_3.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_4.png"
-            ],
-            "screenshots": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_1.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_2.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_3.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_4.png"
-            ],
-            "versions": [
-                {
-                    "version": "13.18.3",
-                    "date": "2026-10-27T19:48:24+00:00",
-                    "localizedDescription": null,
-                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/mergedragons.ipa",
-                    "size": 244674750,
-                    "buildVersion": null,
-                    "minOSVersion": "15.0",
-                    "screenshots": [
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_1.png",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_2.png",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_3.png",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mergedragons_screen_4.png"
                     ]
                 }
             ]
@@ -371654,54 +371942,6 @@
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/aeromayhempvpaircombatace_screen_2.png",
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/aeromayhempvpaircombatace_screen_3.png",
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/aeromayhempvpaircombatace_screen_4.png"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 1286298517,
-            "name": "Roadside Empire: Gas station",
-            "version": "1.39.0",
-            "size": 422165322,
-            "icon": "img/roadsideempiregasstation.png",
-            "badge": "",
-            "type": "games",
-            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/roadsideempiregasstation.ipa",
-            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/roadsideempiregasstation.ipa",
-            "bundleIdentifier": "com.hybridparking.game",
-            "marketplaceID": "",
-            "developerName": "AshteMobile",
-            "subtitle": "Awesome App",
-            "localizedDescription": "- Add infinite gems",
-            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/roadsideempiregasstation.png",
-            "tintColor": "#04ecfc",
-            "category": "games",
-            "screenshotURLs": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_1.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_2.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_3.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_4.jpg"
-            ],
-            "screenshots": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_1.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_2.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_3.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_4.jpg"
-            ],
-            "versions": [
-                {
-                    "version": "1.39.0",
-                    "date": "2026-10-15T17:04:36+00:00",
-                    "localizedDescription": null,
-                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/roadsideempiregasstation.ipa",
-                    "size": 422165322,
-                    "buildVersion": null,
-                    "minOSVersion": "14.0",
-                    "screenshots": [
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_1.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_2.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_3.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/roadsideempiregasstation_screen_4.jpg"
                     ]
                 }
             ]
