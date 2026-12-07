@@ -10,6 +10,54 @@
     "headerURL": "https://ashtemobile.site/logo.png",
     "apps": [
         {
+            "id": 1446940893,
+            "name": "Remini - AI Photo Enhancer",
+            "version": "2.10.223",
+            "size": 119474435,
+            "icon": "img/reminiaiphotoenhancer.jpg",
+            "badge": "",
+            "type": "apps",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/reminiaiphotoenhancer.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/reminiaiphotoenhancer.ipa",
+            "bundleIdentifier": "com.bigwinepot.nwdn.international",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "Exclusives Bomb\n\nFor designing videos and photos\n\nFully unlocked features (no need to buy, just skip the purchase page every time you are asked to buy)",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/reminiaiphotoenhancer.jpg",
+            "tintColor": "#04ecfc",
+            "category": "apps",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/reminiaiphotoenhancer_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/reminiaiphotoenhancer_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/reminiaiphotoenhancer_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/reminiaiphotoenhancer_screen_4.jpg"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/reminiaiphotoenhancer_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/reminiaiphotoenhancer_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/reminiaiphotoenhancer_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/reminiaiphotoenhancer_screen_4.jpg"
+            ],
+            "versions": [
+                {
+                    "version": "2.10.223",
+                    "date": "2026-12-07T23:04:57+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/reminiaiphotoenhancer.ipa",
+                    "size": 119474435,
+                    "buildVersion": null,
+                    "minOSVersion": "15.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/reminiaiphotoenhancer_screen_1.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/reminiaiphotoenhancer_screen_2.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/reminiaiphotoenhancer_screen_3.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/reminiaiphotoenhancer_screen_4.jpg"
+                    ]
+                }
+            ]
+        },
+        {
             "id": 1237386141,
             "name": "Fountains",
             "version": "2.1.1",
