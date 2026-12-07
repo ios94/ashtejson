@@ -10,6 +10,54 @@
     "headerURL": "https://ashtemobile.site/logo.png",
     "apps": [
         {
+            "id": 1389569243,
+            "name": "CounterFlame",
+            "version": "1.4.1",
+            "size": 1831686647,
+            "icon": "img/counterflame.png",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/counterflame.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/counterflame.ipa",
+            "bundleIdentifier": "com.ScarletWork.CounterFlame",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "Awesome App! Downloaded from AshteMobile.",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/counterflame.png",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/counterflame_screen_1.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/counterflame_screen_2.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/counterflame_screen_3.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/counterflame_screen_4.png"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/counterflame_screen_1.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/counterflame_screen_2.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/counterflame_screen_3.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/counterflame_screen_4.png"
+            ],
+            "versions": [
+                {
+                    "version": "1.4.1",
+                    "date": "2026-12-07T23:35:24+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/counterflame.ipa",
+                    "size": 1831686647,
+                    "buildVersion": null,
+                    "minOSVersion": "15.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/counterflame_screen_1.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/counterflame_screen_2.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/counterflame_screen_3.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/counterflame_screen_4.png"
+                    ]
+                }
+            ]
+        },
+        {
             "id": 1446940893,
             "name": "Remini - AI Photo Enhancer",
             "version": "2.10.223",
