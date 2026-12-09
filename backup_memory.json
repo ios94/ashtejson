@@ -10,6 +10,54 @@
     "headerURL": "https://ashtemobile.site/logo.png",
     "apps": [
         {
+            "id": 1370745407,
+            "name": "Gardenscapes",
+            "version": "10.1.0",
+            "size": 196753249,
+            "icon": "img/gardenscapes.jpg",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/gardenscapes.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/gardenscapes.ipa",
+            "bundleIdentifier": "com.playrix.gardenscapes-m3-ios",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "- Infinite Moves \n- Infinite Boosters\n- Infinite Lives",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/gardenscapes.jpg",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_1.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_2.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_3.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_4.png"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_1.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_2.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_3.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_4.png"
+            ],
+            "versions": [
+                {
+                    "version": "10.1.0",
+                    "date": "2026-12-09T12:28:26+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/gardenscapes.ipa",
+                    "size": 196753249,
+                    "buildVersion": null,
+                    "minOSVersion": "10.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_1.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_2.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_3.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_4.png"
+                    ]
+                }
+            ]
+        },
+        {
             "id": 1653751462,
             "name": "Mafia II",
             "version": "1.2.16",
@@ -371945,54 +371993,6 @@
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/aquarush_screen_2.png",
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/aquarush_screen_3.png",
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/aquarush_screen_4.png"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 1370745407,
-            "name": "Gardenscapes",
-            "version": "10.0.0",
-            "size": 175143540,
-            "icon": "img/gardenscapes.png",
-            "badge": "",
-            "type": "games",
-            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/gardenscapes.ipa",
-            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/gardenscapes.ipa",
-            "bundleIdentifier": "com.playrix.gardenscapes-m3-ios",
-            "marketplaceID": "",
-            "developerName": "AshteMobile",
-            "subtitle": "Awesome App",
-            "localizedDescription": "- Infinite Moves \n- Infinite Boosters\n- Infinite Lives",
-            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/gardenscapes.png",
-            "tintColor": "#04ecfc",
-            "category": "games",
-            "screenshotURLs": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_1.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_2.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_3.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_4.png"
-            ],
-            "screenshots": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_1.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_2.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_3.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_4.png"
-            ],
-            "versions": [
-                {
-                    "version": "10.0.0",
-                    "date": "2026-10-15T19:26:07+00:00",
-                    "localizedDescription": null,
-                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/gardenscapes.ipa",
-                    "size": 175143540,
-                    "buildVersion": null,
-                    "minOSVersion": "14.0",
-                    "screenshots": [
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_1.png",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_2.png",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_3.png",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/gardenscapes_screen_4.png"
                     ]
                 }
             ]
