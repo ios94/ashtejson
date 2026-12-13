@@ -10,6 +10,54 @@
     "headerURL": "https://ashtemobile.site/logo.png",
     "apps": [
         {
+            "id": 1504226525,
+            "name": "Falcon Squad: Classic Arcade",
+            "version": "101.15",
+            "size": 234384174,
+            "icon": "img/falconsquadclassicarcade.jpg",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/falconsquadclassicarcade.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/falconsquadclassicarcade.ipa",
+            "bundleIdentifier": "invaders.falcon.galaxy.space.shooter.attack.classic",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "- No Damage Taken → fly through enemy fire unharmed",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/falconsquadclassicarcade.jpg",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_4.jpg"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_4.jpg"
+            ],
+            "versions": [
+                {
+                    "version": "101.15",
+                    "date": "2026-12-13T10:51:39+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/falconsquadclassicarcade.ipa",
+                    "size": 234384174,
+                    "buildVersion": null,
+                    "minOSVersion": "15.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_1.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_2.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_3.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_4.jpg"
+                    ]
+                }
+            ]
+        },
+        {
             "id": 1370745407,
             "name": "Gardenscapes",
             "version": "10.1.0",
@@ -344099,54 +344147,6 @@
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/starreturnsmergestory_screen_2.png",
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/starreturnsmergestory_screen_3.png",
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/starreturnsmergestory_screen_4.png"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 1504226525,
-            "name": "Falcon Squad: Classic Arcade",
-            "version": "101.12",
-            "size": 477778986,
-            "icon": "img/falconsquadclassicarcade.png",
-            "badge": "",
-            "type": "games",
-            "install_url": "https://github.com/ios94/ashtejson/releases/download/V6/falconsquadclassicarcade.ipa",
-            "download_url": "https://github.com/ios94/ashtejson/releases/download/V6/falconsquadclassicarcade.ipa",
-            "bundleIdentifier": "invaders.falcon.galaxy.space.shooter.attack.classic",
-            "marketplaceID": "",
-            "developerName": "AshteMobile",
-            "subtitle": "Awesome App",
-            "localizedDescription": "- عدم تلقي أي ضرر → حلّق عبر نيران العدو دون أن تصاب بأذى\r\n\r\n- Do not receive any damage → fly through enemy fire without being harmed",
-            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/falconsquadclassicarcade.png",
-            "tintColor": "#04ecfc",
-            "category": "games",
-            "screenshotURLs": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_1.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_2.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_3.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_4.jpg"
-            ],
-            "screenshots": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_1.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_2.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_3.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_4.jpg"
-            ],
-            "versions": [
-                {
-                    "version": "101.12",
-                    "date": "2026-11-06T21:47:38+00:00",
-                    "localizedDescription": null,
-                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V6/falconsquadclassicarcade.ipa",
-                    "size": 477778986,
-                    "buildVersion": null,
-                    "minOSVersion": "10.0",
-                    "screenshots": [
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_1.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_2.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_3.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/falconsquadclassicarcade_screen_4.jpg"
                     ]
                 }
             ]
