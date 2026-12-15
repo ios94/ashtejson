@@ -10,6 +10,54 @@
     "headerURL": "https://ashtemobile.site/logo.png",
     "apps": [
         {
+            "id": 1847453598,
+            "name": "8 Ball Pool",
+            "version": "56.36.1",
+            "size": 99069681,
+            "icon": "img/8ballpool.png",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/8ballpool.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/8ballpool.ipa",
+            "bundleIdentifier": "com.miniclip.8ballpoolmultwe",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "Awesome App! Downloaded from AshteMobile.",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/8ballpool.png",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_4.jpg"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_4.jpg"
+            ],
+            "versions": [
+                {
+                    "version": "56.36.1",
+                    "date": "2026-12-15T10:55:15+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/8ballpool.ipa",
+                    "size": 99069681,
+                    "buildVersion": null,
+                    "minOSVersion": "10.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_1.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_2.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_3.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_4.jpg"
+                    ]
+                }
+            ]
+        },
+        {
             "id": 1628732365,
             "name": "Crazy Kick! Fun Football game",
             "version": "2.53.0",
@@ -186593,54 +186641,6 @@
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mobcontrol_screen_2.png",
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mobcontrol_screen_3.png",
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/mobcontrol_screen_4.png"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 1847453598,
-            "name": "8 Ball Pool",
-            "version": "56.29.2",
-            "size": 286835337,
-            "icon": "img/8ballpool.png",
-            "badge": "",
-            "type": "games",
-            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/8ballpool.ipa",
-            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/8ballpool.ipa",
-            "bundleIdentifier": "com.ngocbong.ios",
-            "marketplaceID": "",
-            "developerName": "AshteMobile",
-            "subtitle": "Awesome App",
-            "localizedDescription": "Awesome App! Downloaded from AshteMobile.",
-            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/8ballpool.png",
-            "tintColor": "#04ecfc",
-            "category": "games",
-            "screenshotURLs": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_1.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_2.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_3.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_4.jpg"
-            ],
-            "screenshots": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_1.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_2.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_3.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_4.jpg"
-            ],
-            "versions": [
-                {
-                    "version": "56.29.2",
-                    "date": "2026-11-09T05:49:26+00:00",
-                    "localizedDescription": null,
-                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/8ballpool.ipa",
-                    "size": 286835337,
-                    "buildVersion": null,
-                    "minOSVersion": "10.0",
-                    "screenshots": [
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_1.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_2.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_3.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/8ballpool_screen_4.jpg"
                     ]
                 }
             ]
