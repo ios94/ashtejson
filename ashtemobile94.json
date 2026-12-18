@@ -10,6 +10,54 @@
     "headerURL": "https://ashtemobile.site/logo.png",
     "apps": [
         {
+            "id": 1984056640,
+            "name": "EA SPORTS FC 27",
+            "version": "1.0",
+            "size": 423610438,
+            "icon": "img/easportsfc27.png",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/easportsfc27.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/easportsfc27.ipa",
+            "bundleIdentifier": "org.nxnative.0100c49025d3e000",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "Awesome App! Downloaded from AshteMobile.",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/easportsfc27.png",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/easportsfc27_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/easportsfc27_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/easportsfc27_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/easportsfc27_screen_4.jpg"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/easportsfc27_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/easportsfc27_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/easportsfc27_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/easportsfc27_screen_4.jpg"
+            ],
+            "versions": [
+                {
+                    "version": "1.0",
+                    "date": "2026-12-18T17:41:58+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/easportsfc27.ipa",
+                    "size": 423610438,
+                    "buildVersion": null,
+                    "minOSVersion": "10.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/easportsfc27_screen_1.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/easportsfc27_screen_2.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/easportsfc27_screen_3.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/easportsfc27_screen_4.jpg"
+                    ]
+                }
+            ]
+        },
+        {
             "id": 1733718717,
             "name": "Candy Pop Story : Match 3",
             "version": "1.75.1215",
