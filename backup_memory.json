@@ -10,6 +10,54 @@
     "headerURL": "https://ashtemobile.site/logo.png",
     "apps": [
         {
+            "id": 1786993190,
+            "name": "Amaze GO!",
+            "version": "1.44.0",
+            "size": 311957717,
+            "icon": "img/amazego.jpg",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/amazego.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/amazego.ipa",
+            "bundleIdentifier": "com.oakever.arrows",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "- Unlimited Items → use power-ups freely without running out\n- Never Die → play invincibly without puzzle constraints\n- Ghost Arrow → move arrows through obstacles\n- Instant Win → complete any level immediately\n- League Always Rank 1 (Untested) → claim top ranking in competitive modes\n- Skip Ads + No Ads → play uninterrupted without advertisements",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/amazego.jpg",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_4.jpg"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_3.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_4.jpg"
+            ],
+            "versions": [
+                {
+                    "version": "1.44.0",
+                    "date": "2026-12-18T19:15:30+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/amazego.ipa",
+                    "size": 311957717,
+                    "buildVersion": null,
+                    "minOSVersion": "15.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_1.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_2.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_3.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_4.jpg"
+                    ]
+                }
+            ]
+        },
+        {
             "id": 1984056640,
             "name": "EA SPORTS FC 27",
             "version": "1.0",
@@ -6961,54 +7009,6 @@
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/tinybastiontowerdefense_screen_2.png",
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/tinybastiontowerdefense_screen_3.png",
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/tinybastiontowerdefense_screen_4.png"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 1786993190,
-            "name": "Amaze GO!",
-            "version": "1.40.0",
-            "size": 555982853,
-            "icon": "img/amazego.jpg",
-            "badge": "",
-            "type": "games",
-            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/amazego.ipa",
-            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/amazego.ipa",
-            "bundleIdentifier": "com.oakever.arrows",
-            "marketplaceID": "",
-            "developerName": "AshteMobile",
-            "subtitle": "Awesome App",
-            "localizedDescription": "- Unlimited Items → use power-ups freely without running out\n- Never Die → play invincibly without puzzle constraints\n- Ghost Arrow → move arrows through obstacles\n- Instant Win → complete any level immediately\n- League Always Rank 1 (Untested) → claim top ranking in competitive modes\n- Skip Ads + No Ads → play uninterrupted without advertisements",
-            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/amazego.jpg",
-            "tintColor": "#04ecfc",
-            "category": "games",
-            "screenshotURLs": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_1.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_2.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_3.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_4.jpg"
-            ],
-            "screenshots": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_1.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_2.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_3.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_4.jpg"
-            ],
-            "versions": [
-                {
-                    "version": "1.40.0",
-                    "date": "2026-11-23T22:43:16+00:00",
-                    "localizedDescription": null,
-                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/amazego.ipa",
-                    "size": 555982853,
-                    "buildVersion": null,
-                    "minOSVersion": "10.0",
-                    "screenshots": [
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_1.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_2.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_3.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/amazego_screen_4.jpg"
                     ]
                 }
             ]
