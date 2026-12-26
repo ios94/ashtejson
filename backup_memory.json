@@ -10,6 +10,45 @@
     "headerURL": "https://ashtemobile.site/logo.png",
     "apps": [
         {
+            "id": 1743490463,
+            "name": "Relic Rush",
+            "version": "1.0.32",
+            "size": 133892458,
+            "icon": "img/relicrush.png",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/relicrush.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/relicrush.ipa",
+            "bundleIdentifier": "com.relicrush.game",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "Awesome App! Downloaded from AshteMobile.",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/relicrush.png",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/img/relicrush.png"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/img/relicrush.png"
+            ],
+            "versions": [
+                {
+                    "version": "1.0.32",
+                    "date": "2026-12-26T23:19:17+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/relicrush.ipa",
+                    "size": 133892458,
+                    "buildVersion": null,
+                    "minOSVersion": "10.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/img/relicrush.png"
+                    ]
+                }
+            ]
+        },
+        {
             "id": 1901729489,
             "name": "Ghos instagram",
             "version": "459.1",
