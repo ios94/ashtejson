@@ -20,7 +20,12 @@ from datetime import datetime, timezone
 def _d(s):
     return base64.b64decode(s).decode('utf-8')
 
-# === بەشی نوێکردنەوەی جەیسۆن ===
+UPLOADS_DIR = "uploads"
+CONSUMED_FILE = "uploads_consumed.txt"
+MAX_IPA_BYTES = 2147483648 - 1024 * 1024  # 2GiB - 1MB
+FAILED_FILE = "ashte_failed.txt"
+
+# === بەشی نوێکردنەوەی جەیسۆن بە شێوەی زۆر پارێزراو (Merge + Metadata Keep + Guard) ===
 if len(sys.argv) > 1 and sys.argv[1] == "update_json":
     if not os.path.exists("temp_app.json"):
         exit(0)
@@ -34,54 +39,138 @@ if len(sys.argv) > 1 and sys.argv[1] == "update_json":
     json_file = _d('YXNodGVtb2JpbGU5NC5qc29u')
     backup_file = "backup_memory.json"
 
-    if os.path.exists(json_file):
-        with open(json_file, "r", encoding="utf-8") as f:
-            try:
-                source_data = json.load(f)
-                if "apps" not in source_data:
-                    source_data["apps"] = []
-            except Exception:
-                source_data = {"apps": []}
-    else:
-        source_data = {"apps": []}
+    def load_json_dict(path):
+        if not os.path.exists(path):
+            return None
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, dict) and isinstance(data.get("apps"), list):
+                return data
+        except Exception as e:
+            print(f"⚠️ Failed to parse {path}: {e}")
+        return None
 
-    for new_app in new_apps:
-        for i, existing_app in enumerate(source_data.get("apps", [])):
-            if existing_app.get("name") == new_app["name"]:
-                new_app["id"] = existing_app.get("id", new_app["id"])
-                source_data["apps"].pop(i)
-                break
-        source_data["apps"].insert(0, new_app)
+    source_data = load_json_dict(json_file)
+    backup_data = load_json_dict(backup_file)
 
-    with open(json_file, "w", encoding="utf-8") as f:
-        json.dump(source_data, f, ensure_ascii=False, indent=4)
-    with open(backup_file, "w", encoding="utf-8") as f:
-        json.dump(source_data, f, ensure_ascii=False, indent=4)
+    # ئەگەر فایلێکیان تێکچوو بوو، لەوی تر بیهێنەوە؛ ئەگەر هەردووکیان نەبوون، ڕادەوەستێت
+    if source_data is None and backup_data is None:
+        print("⛔ Guard triggered: both JSON files missing or unreadable. Aborting update.")
+        exit(1)
 
-    print("Data successfully updated in the source file.")
+    base_container = source_data if source_data is not None else dict(backup_data)
+    base_apps = list((source_data or {}).get("apps") or [])
+    backup_apps = list((backup_data or {}).get("apps") or [])
+
+    # پاراستنی هەموو metadataی سەرەکیی سۆرس (name, subtitle, description, tintColor, featuredApps, ...)
+    preserved_meta = {}
+    for donor in (backup_data, source_data):
+        if isinstance(donor, dict):
+            for k, v in donor.items():
+                if k != "apps":
+                    preserved_meta[k] = v
+
+    def app_key(item):
+        if not isinstance(item, dict):
+            return ""
+        b = (item.get("bundleIdentifier") or "").strip().lower()
+        n = (item.get("name") or "").strip().lower()
+        return b or n
+
+    # یەکخستنی backup_apps و base_apps بەبێ سڕینەوەی هیچ یارییەک
+    merged_map = {}
+    order_keys = []
+
+    def add_to_merge(items, prefer_override=False):
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            k = app_key(item)
+            if not k:
+                continue
+            if k not in merged_map:
+                merged_map[k] = dict(item)
+                order_keys.append(k)
+            else:
+                existing = merged_map[k]
+                if prefer_override:
+                    old_id = existing.get("id")
+                    updated = dict(item)
+                    if old_id and not updated.get("id"):
+                        updated["id"] = old_id
+                    merged_map[k] = updated
+                else:
+                    if not existing.get("id") and item.get("id"):
+                        existing["id"] = item["id"]
+
+    add_to_merge(backup_apps, prefer_override=False)
+    add_to_merge(base_apps, prefer_override=True)
+
+    pre_merge_count = len(merged_map)
+
+    # باکئەپی کاتی پێش زیادکردنی یارییە نوێیەکان (تەنها لەناو ڕەنەردا؛ ئەگەر گەورە بوو)
+    if pre_merge_count > 1:
+        with open("backup_memory_pre_update.json", "w", encoding="utf-8") as f:
+            json.dump({"apps": [merged_map[k] for k in order_keys]}, f, ensure_ascii=False, indent=4)
+
+    # زیادکردن یان نوێکردنەوەی یارییە نوێیەکان لە سەرەتای لیستەکە بە پاراستنی idی پێشوو
+    new_keys_ordered = []
+    new_by_key = {}
+    for new_app in reversed(new_apps):
+        if not isinstance(new_app, dict):
+            continue
+        nk = app_key(new_app)
+        if not nk:
+            continue
+        existing_id = merged_map[nk].get("id") if nk in merged_map else None
+        app_copy = dict(new_app)
+        if existing_id:
+            app_copy["id"] = existing_id
+        new_by_key[nk] = app_copy
+        if nk in new_keys_ordered:
+            new_keys_ordered.remove(nk)
+        new_keys_ordered.insert(0, nk)
+
+    final_keys = new_keys_ordered + [k for k in order_keys if k not in new_by_key]
+    ordered_apps = [new_by_key[k] if k in new_by_key else merged_map[k] for k in final_keys]
+
+    # Guard دژی پووکانەوە یان کەمبوونی لەناکاوی کاتالۆگ
+    max_prev = max(len(base_apps), len(backup_apps), pre_merge_count)
+    if max_prev > 5 and len(ordered_apps) < max_prev:
+        print(f"⛔ Guard triggered: catalog would shrink from {max_prev} to {len(ordered_apps)}. Aborting!")
+        exit(1)
+    if len(backup_apps) > 5 and len(ordered_apps) <= 1:
+        print("⛔ Guard triggered: refusing to overwrite large catalog with <= 1 app.")
+        exit(1)
+
+    output_data = dict(preserved_meta)
+    output_data["apps"] = ordered_apps
+
+    tmp_json = f"{json_file}.tmp"
+    tmp_backup = f"{backup_file}.tmp"
+
+    with open(tmp_json, "w", encoding="utf-8") as f:
+        json.dump(output_data, f, ensure_ascii=False, indent=4)
+    os.replace(tmp_json, json_file)
+
+    with open(tmp_backup, "w", encoding="utf-8") as f:
+        json.dump(output_data, f, ensure_ascii=False, indent=4)
+    os.replace(tmp_backup, backup_file)
+
+    print(f"Data safely merged & updated ({len(ordered_apps)} apps total, preserved from max {max_prev}).")
     exit(0)
 
 
-# =========================================================================
-# بەشی نوێ: کارکردن لەگەڵ فایلی IPA (ناو، وەشان، بەندڵ، ئایکۆن لە ناو خۆی IPA)
-# =========================================================================
-UPLOADS_DIR = "uploads"
-CONSUMED_FILE = "uploads_consumed.txt"
-
-# سنووری GitHub بۆ هەر فایلێکی ڕیلیز: 2GiB (2147483648). ئەوەی لەمە گەورەترە ناگاتە ڕیلیز
-MAX_IPA_BYTES = 2147483648 - 1024 * 1024  # 1MB مارجین
-FAILED_FILE = "ashte_failed.txt"
-
 def make_slug(name):
-    """ناوی فایل تەنها ئینگلیزی و ژمارە (GitHub ناوی عەرەبی/کوردی ڕەت دەکاتەوە)."""
     ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
     s = "".join(c for c in ascii_name if c.isalnum()).lower()
     if not s:
         s = "app" + hashlib.md5(name.strip().encode("utf-8")).hexdigest()[:10]
     return s
 
+
 def resolve_local_ipa(value):
-    """ئەگەر بەهاکە لینک نەبوو و فایلێکی IPA بوو (لە repo یان uploads/) ڕێڕەوەکەی دەگەڕێنێتەوە"""
     if not value or value.lower().startswith("http"):
         return None
     v = value.strip().lstrip("./")
@@ -93,13 +182,15 @@ def resolve_local_ipa(value):
             return c
     return None
 
+
 def fetch_chunked_ipa(value, dest):
-    """IPA ی پارچەپارچەکراو لە لقی کاتی (upload:BRANCH) دەیانگەڕێنێتەوە بۆ یەک فایل"""
     branch = value.split(":", 1)[1].strip()
     print(f"📦 Chunked upload detected on branch: {branch}")
     subprocess.run(["git", "fetch", "--depth=1", "origin", f"refs/heads/{branch}"], check=True)
-    names = subprocess.run(["git", "ls-tree", "-r", "--name-only", "FETCH_HEAD"],
-                           capture_output=True, text=True, check=True).stdout.split("\n")
+    names = subprocess.run(
+        ["git", "ls-tree", "-r", "--name-only", "FETCH_HEAD"],
+        capture_output=True, text=True, check=True
+    ).stdout.split("\n")
     parts = sorted(n for n in names if n.startswith("chunks/"))
     if not parts:
         raise RuntimeError("no chunks found on branch " + branch)
@@ -109,8 +200,8 @@ def fetch_chunked_ipa(value, dest):
     with open("uploads_consumed_branches.txt", "a", encoding="utf-8") as bf:
         bf.write(branch + "\n")
 
+
 def decgbi(data):
-    """ئایکۆنی IPA بە فۆرماتی CgBI ی ئەپڵە — دەیگۆڕێت بۆ PNG ی ئاسایی"""
     sig = b"\x89PNG\r\n\x1a\n"
     if not data.startswith(sig):
         return data
@@ -163,8 +254,8 @@ def decgbi(data):
         return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
     return sig + mk(b"IHDR", ihdr) + mk(b"IDAT", zlib.compress(bytes(out), 9)) + mk(b"IEND", b"")
 
+
 def read_ipa_meta(ipa_path):
-    """زانیاری ڕاستەقینەی ئەپەکە لە ناو IPA دەردەهێنێت"""
     meta = {"name": "", "version": "", "bundle": "", "minos": "", "icon": None}
     try:
         with zipfile.ZipFile(ipa_path) as zf:
@@ -188,8 +279,12 @@ def read_ipa_meta(ipa_path):
                     prefixes.add(prim)
             prefixes.update(pl.get("CFBundleIconFiles", []) or [])
             prefixes = {os.path.splitext(p)[0] for p in prefixes if p}
-            pngs = [i for i in zf.infolist() if i.filename.startswith(app_dir)
-                    and "/" not in i.filename[len(app_dir):] and i.filename.lower().endswith(".png")]
+            pngs = [
+                i for i in zf.infolist()
+                if i.filename.startswith(app_dir)
+                and "/" not in i.filename[len(app_dir):]
+                and i.filename.lower().endswith(".png")
+            ]
             cands = [i for i in pngs if any(os.path.basename(i.filename).startswith(p) for p in prefixes)] if prefixes else []
             if not cands:
                 cands = [i for i in pngs if re.match(r"(appicon|icon)", os.path.basename(i.filename), re.I)]
@@ -200,8 +295,8 @@ def read_ipa_meta(ipa_path):
         print("IPA metadata read failed:", e)
     return meta
 
+
 def extract_name_from_iosgods_url(url):
-    """ئەگەر لینکەکەی iOSGods بێت، ناوی ئەپ لە filename= دەردەهێنێت"""
     try:
         parsed = urllib.parse.urlparse(url)
         qs = urllib.parse.parse_qs(parsed.query)
@@ -222,34 +317,36 @@ def extract_name_from_iosgods_url(url):
         pass
     return ""
 
+
 headers = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 }
 
+
 def find_main_app_in_page(data):
     if isinstance(data, dict):
-        if 'name' in data and 'version' in data and 'uuid' in data: return data
+        if 'name' in data and 'version' in data and 'uuid' in data:
+            return data
         for value in data.values():
             res = find_main_app_in_page(value)
-            if res: return res
+            if res:
+                return res
     elif isinstance(data, list):
         for item in data:
             res = find_main_app_in_page(item)
-            if res: return res
+            if res:
+                return res
     return None
 
+
 def download_ipa_smart(ipa_link, app_input, tmp_ipa):
-    """دابەزاندنی IPA بە پشتگیری تایبەت بۆ لینکەکانی iOSGods و هێدەرەکانی تر"""
     oversize = False
     session = requests.Session()
-
     parsed = urllib.parse.urlparse(ipa_link)
     host = (parsed.netloc or "").lower()
     is_iosgods = "iosgods.com" in host
-
     cookie_env = os.environ.get("IOSGODS_COOKIE", "").strip()
     extra_cookie = {"Cookie": cookie_env} if (is_iosgods and cookie_env) else {}
-
     referer_url = app_input if (app_input and app_input.startswith("http")) else (
         "https://iosgods.com/" if is_iosgods else "https://vip.appiraq.com/"
     )
@@ -284,7 +381,6 @@ def download_ipa_smart(ipa_link, app_input, tmp_ipa):
             ctype = (cand.headers.get("Content-Type") or "").lower()
             print(f"HTTP {cand.status_code} for IPA ({label} headers, Content-Type: {ctype or 'unknown'})")
             if cand.status_code == 200:
-                # ئەگەر سێرڤەر HTML گەڕاندەوە لە جیاتی فایل
                 if "text/html" in ctype:
                     peek = cand.content[:512].lower()
                     cand.close()
@@ -327,7 +423,6 @@ def download_ipa_smart(ipa_link, app_input, tmp_ipa):
             os.remove(tmp_ipa)
         return False, True
 
-    # دڵنیابوونەوە لەوەی فایلەکە HTML نییە
     if os.path.exists(tmp_ipa) and os.path.getsize(tmp_ipa) < 4096:
         with open(tmp_ipa, "rb") as f:
             head = f.read(512).lower()
@@ -338,10 +433,10 @@ def download_ipa_smart(ipa_link, app_input, tmp_ipa):
 
     return True, False
 
+
 def process_single_app(app_input, ipa_link, app_type):
     ex_name, ex_desc, ex_icon, ex_version, ex_bundle = "", "", "", "", ""
 
-    # ---- هەنگاوی ١: وەرگرتنی IPA (فایلی ناوخۆیی یان لینک) ----
     os.makedirs("ipas", exist_ok=True)
     tmp_ipa = f"ipas/_tmp_{random.randint(100000, 999999)}.ipa"
     oversize = False
@@ -384,10 +479,8 @@ def process_single_app(app_input, ipa_link, app_type):
         try:
             res = requests.get(app_input, headers=headers, timeout=15)
             soup = BeautifulSoup(res.text, 'html.parser')
-
             app_div = soup.find('div', id='app')
             if app_div and app_div.has_attr('data-page'):
-                print("Flekstore format detected.")
                 page_data = json.loads(app_div['data-page'])
                 target_app = find_main_app_in_page(page_data)
                 if target_app:
@@ -396,9 +489,7 @@ def process_single_app(app_input, ipa_link, app_type):
                     ex_version = target_app.get('version', '')
                     ex_icon = target_app.get('image', target_app.get('icon', ''))
                     ex_bundle = target_app.get('bundle', target_app.get('bundleIdentifier', ''))
-
             if not ex_name:
-                print("Generic website detected. Extracting metadata...")
                 og_title = soup.find('meta', property='og:title')
                 if og_title and og_title.get('content'):
                     ex_name = og_title.get('content')
@@ -429,13 +520,9 @@ def process_single_app(app_input, ipa_link, app_type):
 
     print(f"📝 App Name Detected: {ex_name}")
 
-    # =========================================================
-    # بەشی زیرەک: بۆ ئەوەی وێنە و ناوی هەڵە نەهێنێت
-    # =========================================================
     search_name = ex_name
     lower_name = ex_name.lower()
     popular_apps = ["tiktok", "youtube", "facebook", "instagram", "twitter", "whatsapp", "snapchat", "spotify", "twitch", "discord", "reddit", "telegram", "messenger", "capcut", "picsart", "pubg", "roblox", "minecraft", "clash"]
-
     for app in popular_apps:
         if app in lower_name:
             search_name = app
@@ -443,17 +530,13 @@ def process_single_app(app_input, ipa_link, app_type):
 
     clean_search_name = re.split(r'[\+\-\(\)\[\]\|]', search_name)[0].strip()
     words_to_remove = ['Premium', 'Hack', 'Mod', 'Pro', 'IPA', 'Download', 'Free', 'Cheats', 'Unlocked', 'BH', 'Wolf', 'Glow', 'DL', 'Plus', 'Business', 'Lrd']
-
     for w in words_to_remove:
         clean_search_name = re.sub(rf'\b{re.escape(w)}\b', '', clean_search_name, flags=re.IGNORECASE).strip()
-
     if not clean_search_name:
         clean_search_name = ex_name
 
-    print(f"🍏 Searching Apple App Store for '{clean_search_name}'...")
     as_bundle, as_version, as_icon = None, None, None
     app_store_screenshots = []
-
     try:
         itunes_url = f"https://itunes.apple.com/search?term={urllib.parse.quote(clean_search_name)}&entity=software&limit=1"
         itunes_res = requests.get(itunes_url, timeout=10)
@@ -465,19 +548,14 @@ def process_single_app(app_input, ipa_link, app_type):
                 as_icon = app_info.get('artworkUrl512')
                 as_bundle = app_info.get('bundleId')
                 as_version = app_info.get('version')
-                print("✅ App Store Match Found for Screenshots.")
-            else:
-                print("⚠️ No exact match found on App Store.")
     except Exception as e:
         print("App Store search failed:", e)
 
     final_name = ex_name
     final_desc = ex_desc or "Awesome App! Downloaded from AshteMobile."
-
     slug = make_slug(final_name)
     final_bundle = ipa_meta["bundle"] or ex_bundle or as_bundle or f"com.ashtemobile.{slug}"
     final_version = ipa_meta["version"] or ex_version or as_version or "1.0"
-
     icon_to_download = ex_icon if ex_icon else (as_icon if as_icon else "")
 
     os.makedirs("img", exist_ok=True)
@@ -494,16 +572,15 @@ def process_single_app(app_input, ipa_link, app_type):
     icon_path = os.path.join("img", downloaded_icon_name)
 
     if use_ipa_icon:
-        print("Using icon extracted from the IPA...")
         with open(icon_path, "wb") as f:
             f.write(ipa_meta["icon"])
     elif icon_to_download and icon_to_download.startswith("http"):
-        print("Downloading App Icon...")
         try:
             ir = requests.get(icon_to_download, stream=True, headers=headers)
             if ir.status_code == 200:
                 with open(icon_path, "wb") as f:
-                    for chunk in ir.iter_content(1024): f.write(chunk)
+                    for chunk in ir.iter_content(1024):
+                        f.write(chunk)
         except Exception:
             pass
 
@@ -512,7 +589,6 @@ def process_single_app(app_input, ipa_link, app_type):
 
     final_screenshot_urls = []
     if app_store_screenshots:
-        print("Downloading screenshots from App Store...")
         custom_headers = {
             "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
             "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
@@ -526,7 +602,8 @@ def process_single_app(app_input, ipa_link, app_type):
                 sr = requests.get(clean_url, stream=True, headers=custom_headers, timeout=15)
                 if sr.status_code == 200:
                     with open(screen_path, "wb") as f:
-                        for chunk in sr.iter_content(8192): f.write(chunk)
+                        for chunk in sr.iter_content(8192):
+                            f.write(chunk)
                     final_screenshot_urls.append(f"{base_github_raw_imgg}{screen_filename}")
             except Exception:
                 pass
@@ -582,19 +659,15 @@ def process_single_app(app_input, ipa_link, app_type):
         }]
     }
 
-# =========================================================================
-# بەشی سەرەکی - وەرگرتنی ١٠ یاری پێکەوە
-# =========================================================================
-app_type = os.environ.get("APP_TYPE", "games").strip()
 
-MAX_APPS = 10
+app_type = os.environ.get("APP_TYPE", "games").strip()
+MAX_APPS = 8
 pairs = [
     (os.environ.get(f"APP{i}_NAME", "").strip(), os.environ.get(f"APP{i}_IPA", "").strip())
     for i in range(1, MAX_APPS + 1)
 ]
 
 generated_apps = []
-
 for idx, (url, ipa) in enumerate(pairs, 1):
     if ipa:
         print(f"\n--- Processing App {idx} ---")
