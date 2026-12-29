@@ -25,13 +25,17 @@ CONSUMED_FILE = "uploads_consumed.txt"
 MAX_IPA_BYTES = 2147483648 - 1024 * 1024  # 2GiB - 1MB
 FAILED_FILE = "ashte_failed.txt"
 
-# === بەشی نوێکردنەوەی جەیسۆن بە شێوەی زۆر پارێزراو (Merge + Metadata Keep + Guard) ===
+# === بەشی نوێکردنەوەی جەیسۆن بە شێوەی پارێزراو (بێ تێکدان و بێ سڕینەوە) ===
 if len(sys.argv) > 1 and sys.argv[1] == "update_json":
     if not os.path.exists("temp_app.json"):
         exit(0)
 
-    with open("temp_app.json", "r", encoding="utf-8") as f:
-        new_apps = json.load(f)
+    try:
+        with open("temp_app.json", "r", encoding="utf-8") as f:
+            new_apps = json.load(f)
+    except Exception as e:
+        print(f"⛔ temp_app.json invalid: {e}")
+        exit(1)
 
     if not isinstance(new_apps, list):
         new_apps = [new_apps]
@@ -39,8 +43,8 @@ if len(sys.argv) > 1 and sys.argv[1] == "update_json":
     json_file = _d('YXNodGVtb2JpbGU5NC5qc29u')
     backup_file = "backup_memory.json"
 
-    def load_json_dict(path):
-        if not os.path.exists(path):
+    def load_valid_catalog(path):
+        if not os.path.isfile(path):
             return None
         try:
             with open(path, "r", encoding="utf-8") as f:
@@ -48,117 +52,92 @@ if len(sys.argv) > 1 and sys.argv[1] == "update_json":
             if isinstance(data, dict) and isinstance(data.get("apps"), list):
                 return data
         except Exception as e:
-            print(f"⚠️ Failed to parse {path}: {e}")
+            print(f"⚠️ Invalid JSON in {path}: {e}")
         return None
 
-    source_data = load_json_dict(json_file)
-    backup_data = load_json_dict(backup_file)
+    main_data = load_valid_catalog(json_file)
+    bak_data = load_valid_catalog(backup_file)
 
-    # ئەگەر فایلێکیان تێکچوو بوو، لەوی تر بیهێنەوە؛ ئەگەر هەردووکیان نەبوون، ڕادەوەستێت
-    if source_data is None and backup_data is None:
-        print("⛔ Guard triggered: both JSON files missing or unreadable. Aborting update.")
+    # ئەگەر یەکێکیان تێکچووبێت، لەوی تر دەیهێنێتەوە؛ ئەگەر هەردووکیان تێکچووبن، ڕادەوەستێت
+    if main_data is None and bak_data is None:
+        print("⛔ Guard: both JSON files are missing or invalid. Refusing to write.")
         exit(1)
 
-    base_container = source_data if source_data is not None else dict(backup_data)
-    base_apps = list((source_data or {}).get("apps") or [])
-    backup_apps = list((backup_data or {}).get("apps") or [])
+    base_data = main_data if main_data is not None else bak_data
+    main_apps = list((main_data or {}).get("apps") or [])
+    bak_apps = list((bak_data or {}).get("apps") or [])
 
-    # پاراستنی هەموو metadataی سەرەکیی سۆرس (name, subtitle, description, tintColor, featuredApps, ...)
-    preserved_meta = {}
-    for donor in (backup_data, source_data):
-        if isinstance(donor, dict):
-            for k, v in donor.items():
-                if k != "apps":
-                    preserved_meta[k] = v
+    # گەورەترین لیستی دروست هەڵدەبژێردرێت بۆ ئەوەی هیچ کات لیستە کۆنەکە نەپووکێتەوە
+    primary_apps = main_apps if len(main_apps) >= len(bak_apps) else bak_apps
+    secondary_apps = bak_apps if primary_apps is main_apps else main_apps
 
-    def app_key(item):
-        if not isinstance(item, dict):
+    def key_of(app):
+        if not isinstance(app, dict):
             return ""
-        b = (item.get("bundleIdentifier") or "").strip().lower()
-        n = (item.get("name") or "").strip().lower()
+        b = (app.get("bundleIdentifier") or "").strip().lower()
+        n = (app.get("name") or "").strip().lower()
         return b or n
 
-    # یەکخستنی backup_apps و base_apps بەبێ سڕینەوەی هیچ یارییەک
-    merged_map = {}
-    order_keys = []
+    merged = []
+    seen = {}
 
-    def add_to_merge(items, prefer_override=False):
-        for item in items:
-            if not isinstance(item, dict):
-                continue
-            k = app_key(item)
-            if not k:
-                continue
-            if k not in merged_map:
-                merged_map[k] = dict(item)
-                order_keys.append(k)
-            else:
-                existing = merged_map[k]
-                if prefer_override:
-                    old_id = existing.get("id")
-                    updated = dict(item)
-                    if old_id and not updated.get("id"):
-                        updated["id"] = old_id
-                    merged_map[k] = updated
-                else:
-                    if not existing.get("id") and item.get("id"):
-                        existing["id"] = item["id"]
+    for app in primary_apps:
+        k = key_of(app)
+        if k and k not in seen:
+            seen[k] = len(merged)
+            merged.append(dict(app))
 
-    add_to_merge(backup_apps, prefer_override=False)
-    add_to_merge(base_apps, prefer_override=True)
+    # ئەگەر لە لیستە دووەمەکەدا یارییەک هەبێت کە لە یەکەمەکەدا نەبێت، زیاد دەکرێت
+    for app in secondary_apps:
+        k = key_of(app)
+        if k and k not in seen:
+            seen[k] = len(merged)
+            merged.append(dict(app))
 
-    pre_merge_count = len(merged_map)
+    old_count = len(merged)
 
-    # باکئەپی کاتی پێش زیادکردنی یارییە نوێیەکان (تەنها لەناو ڕەنەردا؛ ئەگەر گەورە بوو)
-    if pre_merge_count > 1:
-        with open("backup_memory_pre_update.json", "w", encoding="utf-8") as f:
-            json.dump({"apps": [merged_map[k] for k in order_keys]}, f, ensure_ascii=False, indent=4)
-
-    # زیادکردن یان نوێکردنەوەی یارییە نوێیەکان لە سەرەتای لیستەکە بە پاراستنی idی پێشوو
-    new_keys_ordered = []
-    new_by_key = {}
+    # زیادکردن یان نوێکردنەوەی یارییە نوێیەکان لە سەرەتا بە پاراستنی idی کۆن
     for new_app in reversed(new_apps):
         if not isinstance(new_app, dict):
             continue
-        nk = app_key(new_app)
-        if not nk:
+        k = key_of(new_app)
+        if not k:
             continue
-        existing_id = merged_map[nk].get("id") if nk in merged_map else None
-        app_copy = dict(new_app)
-        if existing_id:
-            app_copy["id"] = existing_id
-        new_by_key[nk] = app_copy
-        if nk in new_keys_ordered:
-            new_keys_ordered.remove(nk)
-        new_keys_ordered.insert(0, nk)
+        item = dict(new_app)
+        if k in seen:
+            old_item = merged[seen[k]]
+            if old_item.get("id") and not item.get("id"):
+                item["id"] = old_item["id"]
+            elif old_item.get("id"):
+                item["id"] = old_item["id"]
+            merged[seen[k]] = item
+        else:
+            merged.insert(0, item)
+            seen = {key_of(x): i for i, x in enumerate(merged) if key_of(x)}
 
-    final_keys = new_keys_ordered + [k for k in order_keys if k not in new_by_key]
-    ordered_apps = [new_by_key[k] if k in new_by_key else merged_map[k] for k in final_keys]
-
-    # Guard دژی پووکانەوە یان کەمبوونی لەناکاوی کاتالۆگ
-    max_prev = max(len(base_apps), len(backup_apps), pre_merge_count)
-    if max_prev > 5 and len(ordered_apps) < max_prev:
-        print(f"⛔ Guard triggered: catalog would shrink from {max_prev} to {len(ordered_apps)}. Aborting!")
-        exit(1)
-    if len(backup_apps) > 5 and len(ordered_apps) <= 1:
-        print("⛔ Guard triggered: refusing to overwrite large catalog with <= 1 app.")
+    # Guard: ئەگەر پێشتر کاتالۆگ گەورە بوو و بە هەر هۆکارێک کەم بووەوە، مەنووسە
+    if old_count > 5 and len(merged) < old_count:
+        print(f"⛔ Guard: count dropped from {old_count} to {len(merged)}. Aborting JSON write.")
         exit(1)
 
-    output_data = dict(preserved_meta)
-    output_data["apps"] = ordered_apps
+    output = dict(base_data)
+    if isinstance(bak_data, dict):
+        for k, v in bak_data.items():
+            if k != "apps" and k not in output:
+                output[k] = v
+    output["apps"] = merged
 
-    tmp_json = f"{json_file}.tmp"
-    tmp_backup = f"{backup_file}.tmp"
+    # دڵنیابوون لەوەی JSONی کۆتایی 100% دروستە پێش جێگرتنەوە
+    serialized = json.dumps(output, ensure_ascii=False, indent=4)
+    json.loads(serialized)
 
-    with open(tmp_json, "w", encoding="utf-8") as f:
-        json.dump(output_data, f, ensure_ascii=False, indent=4)
-    os.replace(tmp_json, json_file)
+    for target in (json_file, backup_file):
+        tmp = f"{target}.tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write(serialized)
+        os.replace(tmp, target)
 
-    with open(tmp_backup, "w", encoding="utf-8") as f:
-        json.dump(output_data, f, ensure_ascii=False, indent=4)
-    os.replace(tmp_backup, backup_file)
-
-    print(f"Data safely merged & updated ({len(ordered_apps)} apps total, preserved from max {max_prev}).")
+    print(f"✅ JSON safe update complete: {len(merged)} apps (was {old_count}).")
     exit(0)
 
 
@@ -357,16 +336,16 @@ def download_ipa_smart(ipa_link, app_input, tmp_ipa):
                 "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
                 "Referer": referer_url,
                 "Origin": "https://iosgods.com" if is_iosgods else f"{parsed.scheme}://{parsed.netloc}",
-                "Accept": "*/*",
+                "Accept": "application/octet-stream,application/x-itunes-ipa,*/*;q=0.8",
                 **extra_cookie,
             },
-            "iosgods-mobile" if is_iosgods else "browser",
+            "iosgods-direct",
         ),
         (
             {
                 "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
                 "Referer": "https://iosgods.com/" if is_iosgods else referer_url,
-                "Accept": "application/octet-stream,application/x-itunes-ipa,*/*;q=0.8",
+                "Accept": "*/*",
                 **extra_cookie,
             },
             "desktop-chrome",
