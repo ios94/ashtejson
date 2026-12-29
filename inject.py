@@ -5,12 +5,13 @@ import shutil
 import zipfile
 import lief
 
-DYLIBS = [
-    "AlertAshte.dylib",
-    "ashte1.dylib",
-    "ashte2.dylib",
-    "ashte3.dylib",
-    "ashte4.dylib",
+ALERT_DYLIB = "AlertAshte.dylib"
+
+EXTRA_DYLIB_ENV_MAP = [
+    ("libashte.dylib", "DYLIB_LIBASHTE"),
+    ("libsubstrete.dylib", "DYLIB_LIBSUBSTRETE"),
+    ("IGCashte.dylib", "DYLIB_IGCASHTE"),
+    ("libsubstrate.dylib", "DYLIB_LIBSUBSTRATE"),
 ]
 
 
@@ -43,26 +44,40 @@ def zip_directory_preserve_mode(src_dir: str, out_zip: str) -> None:
                 info = zipfile.ZipInfo(rel_path)
                 info.compress_type = zipfile.ZIP_DEFLATED
                 mode = os.stat(full_path).st_mode & 0o777
-                info.external_attr = (stat_mode := (0o100000 | mode)) << 16
+                info.external_attr = (0o100000 | mode) << 16
                 with open(full_path, "rb") as f:
                     zf.writestr(info, f.read())
 
 
 def inject() -> None:
+    alert_yes = os.environ.get("DYLIB_ALERTASHTE", "Yes").strip().lower() == "yes"
+
+    selected_dylibs = []
+    if alert_yes:
+        # Ø¦ÛÚ¯ÛØ± AlertAshte.dylib = Yes Ø¨ÛØªØ ÙÛØ± Ù¥ Ø¯Ø§ÛÙÛØ¨ÛÚ©Û Ù¾ÛÚ©ÛÙÛ Ø¯ÛÚÙÛ ÙØ§Ù ÛØ§Ø±Û
+        for dylib_name in [ALERT_DYLIB] + [d for d, _ in EXTRA_DYLIB_ENV_MAP]:
+            if os.path.isfile(dylib_name) and dylib_name not in selected_dylibs:
+                selected_dylibs.append(dylib_name)
+    else:
+        # Ø¦ÛÚ¯ÛØ± AlertAshte.dylib = No Ø¨ÛØªØ ØªÛÙÙØ§ Ø¦ÛÙØ§ÙÛÛ Ø®ÛØª Yes Ú©Ø±Ø¯ÙÙÙ Ø¯ÛÚÙÛ ÙØ§Ù ÛØ§Ø±Û
+        for dylib_name, env_key in EXTRA_DYLIB_ENV_MAP:
+            if os.environ.get(env_key, "No").strip().lower() == "yes" and os.path.isfile(dylib_name):
+                selected_dylibs.append(dylib_name)
+
+    if not selected_dylibs:
+        print("ÙÛÚ Ø¯Ø§ÛÙÛØ¨ÛÚ© ÙÛÚµÙÛØ¨ÚÛØ±Ø¯Ø±Ø§ÙÛ ÛØ§Ù ÙÛ ÙÛÚµØ¯ÛØ±Û Ø³ÛØ±ÛÚ©ÛØ¯Ø§ ÙÛØ¯ÛØ²Ø±Ø§ÛÛÙÛ!")
+        return
+
     ipa_list = sorted(glob.glob("ipas/*.ipa"))
     if not ipa_list:
-        print("هیچ فایلێکی IPA نەدۆزرایەوە!")
+        print("ÙÛÚ ÙØ§ÛÙÛÚ©Û IPA ÙÛØ¯ÛØ²Ø±Ø§ÛÛÙÛ!")
         return
 
-    available_dylibs = [d for d in DYLIBS if os.path.isfile(d)]
-    if not available_dylibs:
-        print("هیچ فایلێکی .dylib لە فۆڵدەری سەرەکیدا نەدۆزرایەوە!")
-        return
-
+    print(f"Ø¯Ø§ÛÙÛØ¨ÛÚ©Ø§Ù Ø¨Û inject: {', '.join(selected_dylibs)}")
     work_dir = "extracted_ipa"
 
     for target_ipa in ipa_list:
-        print(f"\nدەستپێکردنی کار لەسەر: {target_ipa}")
+        print(f"\nØ¯ÛØ³ØªÙ¾ÛÚ©Ø±Ø¯ÙÛ Ú©Ø§Ø± ÙÛØ³ÛØ±: {target_ipa}")
         if os.path.exists(work_dir):
             shutil.rmtree(work_dir)
         os.makedirs(work_dir, exist_ok=True)
@@ -71,9 +86,13 @@ def inject() -> None:
             zip_ref.extractall(work_dir)
 
         payload_dir = os.path.join(work_dir, "Payload")
-        app_folders = [f for f in os.listdir(payload_dir) if f.endswith(".app")] if os.path.isdir(payload_dir) else []
+        app_folders = (
+            [f for f in os.listdir(payload_dir) if f.endswith(".app")]
+            if os.path.isdir(payload_dir)
+            else []
+        )
         if not app_folders:
-            print(f"فۆڵدەری .app نەدۆزرایەوە لە {target_ipa}!")
+            print(f"ÙÛÚµØ¯ÛØ±Û .app ÙÛØ¯ÛØ²Ø±Ø§ÛÛÙÛ ÙÛ {target_ipa}!")
             continue
 
         app_dir = os.path.join(payload_dir, app_folders[0])
@@ -86,8 +105,13 @@ def inject() -> None:
                     pl = plistlib.load(fp)
 
                 exec_name = pl.get("CFBundleExecutable")
-                base_name = pl.get("CFBundleDisplayName") or pl.get("CFBundleName") or exec_name or "App"
-                clean_name = str(base_name).replace("✨", "").replace("🌟", "").strip()
+                base_name = (
+                    pl.get("CFBundleDisplayName")
+                    or pl.get("CFBundleName")
+                    or exec_name
+                    or "App"
+                )
+                clean_name = str(base_name).replace("â¨", "").replace("ð", "").strip()
                 suffix = " - ashtemobile"
 
                 if not clean_name.endswith(suffix.strip()):
@@ -97,30 +121,34 @@ def inject() -> None:
                     with open(plist_path, "wb") as fp:
                         plistlib.dump(pl, fp)
 
-                for strings_file in glob.glob(os.path.join(app_dir, "**", "InfoPlist.strings"), recursive=True):
+                for strings_file in glob.glob(
+                    os.path.join(app_dir, "**", "InfoPlist.strings"), recursive=True
+                ):
                     if os.path.isfile(strings_file):
                         os.remove(strings_file)
             except Exception as e:
-                print(f"⚠️ هەڵە لە Info.plist: {e}")
+                print(f"â ï¸ ÙÛÚµÛ ÙÛ Info.plist: {e}")
 
         if not exec_name:
             exec_name = os.path.splitext(app_folders[0])[0]
 
         main_exec = os.path.join(app_dir, exec_name)
         if not os.path.isfile(main_exec):
-            print(f"⚠️ فایلی جێبەجێکەر نەدۆزرایەوە: {main_exec}")
+            print(f"â ï¸ ÙØ§ÛÙÛ Ø¬ÛØ¨ÛØ¬ÛÚ©ÛØ± ÙÛØ¯ÛØ²Ø±Ø§ÛÛÙÛ: {main_exec}")
             continue
 
-        for dylib_name in available_dylibs:
+        for dylib_name in selected_dylibs:
             dest_dylib = os.path.join(app_dir, dylib_name)
             shutil.copy2(dylib_name, dest_dylib)
             os.chmod(dest_dylib, 0o755)
             load_path = f"@executable_path/{dylib_name}"
             try:
                 added = inject_library(main_exec, load_path)
-                print(f"  - {dylib_name}: {'inject کرا' if added else 'پێشتر هەبوو یان نەگونجا'}")
+                print(
+                    f"  - {dylib_name}: {'inject Ú©Ø±Ø§' if added else 'Ù¾ÛØ´ØªØ± ÙÛØ¨ÙÙ ÛØ§Ù ÙÛÚ¯ÙÙØ¬Ø§'}"
+                )
             except Exception as e:
-                print(f"  - {dylib_name}: هەڵە لە inject -> {e}")
+                print(f"  - {dylib_name}: ÙÛÚµÛ ÙÛ inject -> {e}")
 
         tmp_zip = f"{target_ipa}.repack.zip"
         if os.path.exists(tmp_zip):
@@ -128,7 +156,7 @@ def inject() -> None:
         zip_directory_preserve_mode(work_dir, tmp_zip)
         os.replace(tmp_zip, target_ipa)
         shutil.rmtree(work_dir)
-        print(f"پڕۆسەی بەستنەوەی {target_ipa} بە سەرکەوتوویی کۆتایی هات!")
+        print(f"Ù¾ÚÛØ³ÛÛ Ø¨ÛØ³ØªÙÛÙÛÛ {target_ipa} Ø¨Û Ø³ÛØ±Ú©ÛÙØªÙÙÛÛ Ú©ÛØªØ§ÛÛ ÙØ§Øª!")
 
 
 if __name__ == "__main__":
