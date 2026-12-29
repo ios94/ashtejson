@@ -10,10 +10,43 @@ on:
         options:
           - games
           - apps
-      inject_dylib:
-        description: 'ئایا dylibەکان (AlertAshte + ashte1..4) بخرێنە ناو یارییەکان؟'
+      inject_alert_ashte:
+        description: 'AlertAshte.dylib — بخرێتە ناو یاری؟ (Yes بێت هەر ٥ دایلیبەکە پێکەوە دەچن)'
         required: true
         type: choice
+        default: 'Yes'
+        options:
+          - 'Yes'
+          - 'No'
+      inject_lib_ashte:
+        description: 'libashte.dylib — بخرێتە ناو یاری؟'
+        required: true
+        type: choice
+        default: 'No'
+        options:
+          - 'Yes'
+          - 'No'
+      inject_lib_substrete:
+        description: 'libsubstrete.dylib — بخرێتە ناو یاری؟'
+        required: true
+        type: choice
+        default: 'No'
+        options:
+          - 'Yes'
+          - 'No'
+      inject_igc_ashte:
+        description: 'IGCashte.dylib — بخرێتە ناو یاری؟'
+        required: true
+        type: choice
+        default: 'No'
+        options:
+          - 'Yes'
+          - 'No'
+      inject_lib_substrate:
+        description: 'libsubstrate.dylib — بخرێتە ناو یاری؟'
+        required: true
+        type: choice
+        default: 'No'
         options:
           - 'Yes'
           - 'No'
@@ -204,10 +237,6 @@ on:
         required: false
         type: string
 
-concurrency:
-  group: admin-batch-adder-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   add_app:
     runs-on: ubuntu-latest
@@ -225,6 +254,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CHOSEN_TAG: ${{ github.event.inputs.release_tag }}
         run: |
+          # ئایا ئەم ڕیلیزە شوێنی تێدا ماوە؟ (سنووری GitHub: ١٠٠٠ فایل بۆ هەر ڕیلیزێک)
           tag_has_room() {
             t="$1"
             gh release view "$t" >/dev/null 2>&1 || gh release create "$t" --title "$t" --notes "" >/dev/null
@@ -258,7 +288,6 @@ jobs:
       - name: Heavy Work (Download IPAs and Scrape)
         env:
           APP_TYPE: ${{ github.event.inputs.app_type }}
-          RELEASE_TAG: ${{ env.RELEASE_TAG }}
           APP1_NAME: ${{ github.event.inputs.app1_name }}
           APP1_IPA: ${{ github.event.inputs.app1_ipa }}
           APP2_NAME: ${{ github.event.inputs.app2_name }}
@@ -281,13 +310,22 @@ jobs:
           APP10_IPA: ${{ github.event.inputs.app10_ipa }}
         run: python admin_adder.py
 
-      - name: Inject Custom Libraries directly inside IPA files
-        if: ${{ github.event.inputs.inject_dylib == 'Yes' }}
-        run: |
-          for d in AlertAshte.dylib ashte1.dylib ashte2.dylib ashte3.dylib ashte4.dylib; do
-            [ -f "$d" ] && echo "Found $d" || echo "Missing $d (skipped)"
-          done
-          python inject.py || true
+      - name: Inject Custom Library directly inside IPA files
+        if: >-
+          ${{
+            github.event.inputs.inject_alert_ashte == 'Yes' ||
+            github.event.inputs.inject_lib_ashte == 'Yes' ||
+            github.event.inputs.inject_lib_substrete == 'Yes' ||
+            github.event.inputs.inject_igc_ashte == 'Yes' ||
+            github.event.inputs.inject_lib_substrate == 'Yes'
+          }}
+        env:
+          DYLIB_ALERTASHTE: ${{ github.event.inputs.inject_alert_ashte }}
+          DYLIB_LIBASHTE: ${{ github.event.inputs.inject_lib_ashte }}
+          DYLIB_LIBSUBSTRETE: ${{ github.event.inputs.inject_lib_substrete }}
+          DYLIB_IGCASHTE: ${{ github.event.inputs.inject_igc_ashte }}
+          DYLIB_LIBSUBSTRATE: ${{ github.event.inputs.inject_lib_substrate }}
+        run: python inject.py || true
 
       - name: Upload IPAs to Release ${{ env.RELEASE_TAG }}
         uses: softprops/action-gh-release@v1
@@ -311,6 +349,7 @@ jobs:
             echo "خستنە ناوەوەی یارییەکان بۆ ناو سۆرسەکە..."
             python admin_adder.py update_json
 
+            # سڕینەوەی IPA ی ناو uploads/ دوای ئەوەی چووە ناو ڕیلیز (بۆ ئەوەی ڕیپۆ قورس نەبێت)
             if [ -f uploads_consumed.txt ]; then
               while read -r f; do
                 [ -n "$f" ] && git rm -f --ignore-unmatch "$f" || true
@@ -318,14 +357,13 @@ jobs:
             fi
 
             git add "$JSON_FILE" backup_memory.json img/ imgg/
-            git commit -m "Batch Added Apps" || echo "No changes"
+            git commit -m "Batch Added 4 Apps" || echo "No changes"
 
             if git push; then
               echo "سەرکەوتوو بوو! یارییەکان خرانە ناو گیتهاپ."
               break
             else
               echo "هێڵەکە قەرەباڵغە! ١٠ چرکە چاوەڕێ دەکەم."
-              git reset --soft HEAD~1 || true
               git restore "$JSON_FILE" backup_memory.json || true
               sleep 10
             fi
