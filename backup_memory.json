@@ -10,6 +10,54 @@
     "headerURL": "https://ashtemobile.site/logo.png",
     "apps": [
         {
+            "id": 1857853151,
+            "name": "Plants vs. Zombies™ 2",
+            "version": "1014",
+            "size": 141897471,
+            "icon": "img/plantsvszombiestm2.jpg",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/plantsvszombiestm2.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/plantsvszombiestm2.ipa",
+            "bundleIdentifier": "com.popcap.ios.PvZ2",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "- Unlimited Coins\n- Unlimited Gems\n- Unlimited Mints\n- Unlimited Sun - Will increase instead of decrease.",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/plantsvszombiestm2.jpg",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombiestm2_screen_1.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombiestm2_screen_2.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombiestm2_screen_3.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombiestm2_screen_4.png"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombiestm2_screen_1.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombiestm2_screen_2.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombiestm2_screen_3.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombiestm2_screen_4.png"
+            ],
+            "versions": [
+                {
+                    "version": "1014",
+                    "date": "2026-12-29T18:46:43+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/plantsvszombiestm2.ipa",
+                    "size": 141897471,
+                    "buildVersion": null,
+                    "minOSVersion": "15.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombiestm2_screen_1.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombiestm2_screen_2.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombiestm2_screen_3.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombiestm2_screen_4.png"
+                    ]
+                }
+            ]
+        },
+        {
             "id": 1786993190,
             "name": "Amaze GO!",
             "version": "1.45.0",
@@ -365905,54 +365953,6 @@
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/fishingandlife_screen_2.png",
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/fishingandlife_screen_3.png",
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/fishingandlife_screen_4.png"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 1857853151,
-            "name": "Plants vs. Zombies™ 2",
-            "version": "1007",
-            "size": 137162316,
-            "icon": "img/plantsvszombies2.jpg",
-            "badge": "",
-            "type": "games",
-            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/plantsvszombies2.ipa",
-            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/plantsvszombies2.ipa",
-            "bundleIdentifier": "com.popcap.ios.PvZ2",
-            "marketplaceID": "",
-            "developerName": "AshteMobile",
-            "subtitle": "Awesome App",
-            "localizedDescription": "- Unlimited Coins\n- Unlimited Gems\n- Unlimited Mints\n- Unlimited Sun - Will increase instead of decrease.",
-            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/plantsvszombies2.jpg",
-            "tintColor": "#04ecfc",
-            "category": "games",
-            "screenshotURLs": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombies2_screen_1.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombies2_screen_2.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombies2_screen_3.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombies2_screen_4.png"
-            ],
-            "screenshots": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombies2_screen_1.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombies2_screen_2.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombies2_screen_3.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombies2_screen_4.png"
-            ],
-            "versions": [
-                {
-                    "version": "1007",
-                    "date": "2026-10-26T17:11:55+00:00",
-                    "localizedDescription": null,
-                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/plantsvszombies2.ipa",
-                    "size": 137162316,
-                    "buildVersion": null,
-                    "minOSVersion": "15.0",
-                    "screenshots": [
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombies2_screen_1.png",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombies2_screen_2.png",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombies2_screen_3.png",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/plantsvszombies2_screen_4.png"
                     ]
                 }
             ]
