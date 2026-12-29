@@ -10,6 +10,54 @@
     "headerURL": "https://ashtemobile.site/logo.png",
     "apps": [
         {
+            "id": 1517934633,
+            "name": "Pawn to Don: Mafia Crime Story",
+            "version": "2.9.6",
+            "size": 244728645,
+            "icon": "img/pawntodonmafiacrimestory.jpg",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V3/pawntodonmafiacrimestory.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V3/pawntodonmafiacrimestory.ipa",
+            "bundleIdentifier": "com.funcell.pawndon",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "- Unlimited Everything -> Earn or spend some.",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/pawntodonmafiacrimestory.jpg",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pawntodonmafiacrimestory_screen_1.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pawntodonmafiacrimestory_screen_2.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pawntodonmafiacrimestory_screen_3.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pawntodonmafiacrimestory_screen_4.png"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pawntodonmafiacrimestory_screen_1.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pawntodonmafiacrimestory_screen_2.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pawntodonmafiacrimestory_screen_3.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pawntodonmafiacrimestory_screen_4.png"
+            ],
+            "versions": [
+                {
+                    "version": "2.9.6",
+                    "date": "2026-12-29T00:56:56+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V3/pawntodonmafiacrimestory.ipa",
+                    "size": 244728645,
+                    "buildVersion": null,
+                    "minOSVersion": "16.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pawntodonmafiacrimestory_screen_1.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pawntodonmafiacrimestory_screen_2.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pawntodonmafiacrimestory_screen_3.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/pawntodonmafiacrimestory_screen_4.png"
+                    ]
+                }
+            ]
+        },
+        {
             "id": 1743490463,
             "name": "Relic Rush",
             "version": "1.0.32",
