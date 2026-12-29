@@ -1,4 +1,4 @@
-name: Admin Panel - Batch Adder (4 Apps)
+name: Admin Panel - Batch Adder (8 Apps)
 
 on:
   workflow_dispatch:
@@ -228,22 +228,6 @@ on:
         description: '8. لینکی IPA'
         required: false
         type: string
-      app9_name:
-        description: '9. پەڕەی یاری'
-        required: false
-        type: string
-      app9_ipa:
-        description: '9. لینکی IPA'
-        required: false
-        type: string
-      app10_name:
-        description: '10. پەڕەی یاری'
-        required: false
-        type: string
-      app10_ipa:
-        description: '10. لینکی IPA'
-        required: false
-        type: string
 
 jobs:
   add_app:
@@ -311,10 +295,6 @@ jobs:
           APP7_IPA: ${{ github.event.inputs.app7_ipa }}
           APP8_NAME: ${{ github.event.inputs.app8_name }}
           APP8_IPA: ${{ github.event.inputs.app8_ipa }}
-          APP9_NAME: ${{ github.event.inputs.app9_name }}
-          APP9_IPA: ${{ github.event.inputs.app9_ipa }}
-          APP10_NAME: ${{ github.event.inputs.app10_name }}
-          APP10_IPA: ${{ github.event.inputs.app10_ipa }}
         run: python admin_adder.py
 
       - name: Inject Custom Library directly inside IPA files
@@ -365,7 +345,7 @@ jobs:
             fi
 
             git add "$JSON_FILE" backup_memory.json img/ imgg/
-            git commit -m "Batch Added 4 Apps" || echo "No changes"
+            git commit -m "Batch Added Apps" || echo "No changes"
 
             if git push; then
               echo "سەرکەوتوو بوو! یارییەکان خرانە ناو گیتهاپ."
