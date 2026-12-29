@@ -14,7 +14,7 @@ on:
         description: 'هەر ٥ دایلیبەکە پێکەوە بخرێتە ناو یارییەکان؟'
         required: true
         type: choice
-        default: 'No'
+        default: 'Yes'
         options:
           - 'Yes'
           - 'No'
