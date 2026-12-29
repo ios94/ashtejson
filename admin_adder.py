@@ -24,23 +24,23 @@ def _d(s):
 if len(sys.argv) > 1 and sys.argv[1] == "update_json":
     if not os.path.exists("temp_app.json"):
         exit(0)
-        
+
     with open("temp_app.json", "r", encoding="utf-8") as f:
         new_apps = json.load(f)
-        
+
     if not isinstance(new_apps, list):
         new_apps = [new_apps]
-        
+
     json_file = _d('YXNodGVtb2JpbGU5NC5qc29u')
     backup_file = "backup_memory.json"
-    
+
     if os.path.exists(json_file):
         with open(json_file, "r", encoding="utf-8") as f:
             try:
                 source_data = json.load(f)
                 if "apps" not in source_data:
                     source_data["apps"] = []
-            except:
+            except Exception:
                 source_data = {"apps": []}
     else:
         source_data = {"apps": []}
@@ -57,7 +57,7 @@ if len(sys.argv) > 1 and sys.argv[1] == "update_json":
         json.dump(source_data, f, ensure_ascii=False, indent=4)
     with open(backup_file, "w", encoding="utf-8") as f:
         json.dump(source_data, f, ensure_ascii=False, indent=4)
-        
+
     print("Data successfully updated in the source file.")
     exit(0)
 
@@ -73,8 +73,7 @@ MAX_IPA_BYTES = 2147483648 - 1024 * 1024  # 1MB مارجین
 FAILED_FILE = "ashte_failed.txt"
 
 def make_slug(name):
-    """ناوی فایل تەنها ئینگلیزی و ژمارە (GitHub ناوی عەرەبی/کوردی ڕەت دەکاتەوە).
-    ئەگەر ناوەکە هیچ پیتی ئینگلیزی نەبوو (وەک عەرەبی) hash ی ناوەکە بەکاردێت. دەبێت هەمان ئەوە بێت لە ashte_sync.py"""
+    """ناوی فایل تەنها ئینگلیزی و ژمارە (GitHub ناوی عەرەبی/کوردی ڕەت دەکاتەوە)."""
     ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
     s = "".join(c for c in ascii_name if c.isalnum()).lower()
     if not s:
@@ -95,7 +94,7 @@ def resolve_local_ipa(value):
     return None
 
 def fetch_chunked_ipa(value, dest):
-    """IPA ی پارچەپارچەکراو لە لقی کاتی (upload:BRANCH) کە upload.html دروستی کردووە، دەیانگەڕێنێتەوە بۆ یەک فایل"""
+    """IPA ی پارچەپارچەکراو لە لقی کاتی (upload:BRANCH) دەیانگەڕێنێتەوە بۆ یەک فایل"""
     branch = value.split(":", 1)[1].strip()
     print(f"📦 Chunked upload detected on branch: {branch}")
     subprocess.run(["git", "fetch", "--depth=1", "origin", f"refs/heads/{branch}"], check=True)
@@ -122,7 +121,7 @@ def decgbi(data):
         chunks.append((typ, data[pos+8:pos+8+ln]))
         pos += 12 + ln
     if not any(t == b"CgBI" for t, _ in chunks):
-        return data  # PNG ی ئاساییە
+        return data
     ihdr = next(d for t, d in chunks if t == b"IHDR")
     w, h, bitdepth, ctype = struct.unpack(">IIBB", ihdr[:10])
     if bitdepth != 8 or ctype != 6:
@@ -201,6 +200,28 @@ def read_ipa_meta(ipa_path):
         print("IPA metadata read failed:", e)
     return meta
 
+def extract_name_from_iosgods_url(url):
+    """ئەگەر لینکەکەی iOSGods بێت، ناوی ئەپ لە filename= دەردەهێنێت"""
+    try:
+        parsed = urllib.parse.urlparse(url)
+        qs = urllib.parse.parse_qs(parsed.query)
+        raw_fn = (qs.get("filename") or [""])[0]
+        if raw_fn:
+            m = re.search(r"filename\*=UTF-8''([^;]+)", raw_fn, flags=re.IGNORECASE)
+            if m:
+                name = urllib.parse.unquote(m.group(1))
+            else:
+                m2 = re.search(r'filename="([^"]+)"', raw_fn, flags=re.IGNORECASE)
+                name = urllib.parse.unquote(m2.group(1)) if m2 else urllib.parse.unquote(raw_fn)
+            name = re.sub(r"\.ipa$", "", name, flags=re.IGNORECASE)
+            name = re.split(r"\b(No Jailbreak|Hacked IPA|by iOSGods\.com)\b", name, flags=re.IGNORECASE)[0]
+            name = name.replace("+", " ").strip(" -_")
+            if name:
+                return name
+    except Exception:
+        pass
+    return ""
+
 headers = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 }
@@ -216,6 +237,106 @@ def find_main_app_in_page(data):
             res = find_main_app_in_page(item)
             if res: return res
     return None
+
+def download_ipa_smart(ipa_link, app_input, tmp_ipa):
+    """دابەزاندنی IPA بە پشتگیری تایبەت بۆ لینکەکانی iOSGods و هێدەرەکانی تر"""
+    oversize = False
+    session = requests.Session()
+
+    parsed = urllib.parse.urlparse(ipa_link)
+    host = (parsed.netloc or "").lower()
+    is_iosgods = "iosgods.com" in host
+
+    cookie_env = os.environ.get("IOSGODS_COOKIE", "").strip()
+    extra_cookie = {"Cookie": cookie_env} if (is_iosgods and cookie_env) else {}
+
+    referer_url = app_input if (app_input and app_input.startswith("http")) else (
+        "https://iosgods.com/" if is_iosgods else "https://vip.appiraq.com/"
+    )
+
+    ipa_header_sets = [
+        (
+            {
+                "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+                "Referer": referer_url,
+                "Origin": "https://iosgods.com" if is_iosgods else f"{parsed.scheme}://{parsed.netloc}",
+                "Accept": "*/*",
+                **extra_cookie,
+            },
+            "iosgods-mobile" if is_iosgods else "browser",
+        ),
+        (
+            {
+                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+                "Referer": "https://iosgods.com/" if is_iosgods else referer_url,
+                "Accept": "application/octet-stream,application/x-itunes-ipa,*/*;q=0.8",
+                **extra_cookie,
+            },
+            "desktop-chrome",
+        ),
+        (extra_cookie if extra_cookie else {}, "default"),
+    ]
+
+    r = None
+    for hdr, label in ipa_header_sets:
+        try:
+            cand = session.get(ipa_link, stream=True, headers=hdr, allow_redirects=True, timeout=(25, 180))
+            ctype = (cand.headers.get("Content-Type") or "").lower()
+            print(f"HTTP {cand.status_code} for IPA ({label} headers, Content-Type: {ctype or 'unknown'})")
+            if cand.status_code == 200:
+                # ئەگەر سێرڤەر HTML گەڕاندەوە لە جیاتی فایل
+                if "text/html" in ctype:
+                    peek = cand.content[:512].lower()
+                    cand.close()
+                    if b"<html" in peek or b"<!doctype" in peek or b"cloudflare" in peek:
+                        print("⚠️ Server returned HTML/Challenge page instead of IPA.")
+                        continue
+                r = cand
+                break
+            cand.close()
+        except Exception as e:
+            print(f"Error ({label}): {e}")
+
+    if r is None:
+        print(f"❌ IPA download failed: source did not return 200 for {app_input or ipa_link[:80]}")
+        return False, False
+
+    try:
+        cl = int(r.headers.get("Content-Length") or 0)
+        if cl >= MAX_IPA_BYTES:
+            print(f"⛔ File is {cl / 1024**3:.2f} GB (> 2GB), not downloading.")
+            r.close()
+            return False, True
+
+        downloaded = 0
+        with open(tmp_ipa, "wb") as f:
+            for chunk in r.iter_content(chunk_size=65536):
+                if chunk:
+                    downloaded += len(chunk)
+                    if downloaded >= MAX_IPA_BYTES:
+                        oversize = True
+                        break
+                    f.write(chunk)
+        r.close()
+    except Exception as e:
+        print("Error downloading package:", e)
+        return False, False
+
+    if oversize:
+        if os.path.exists(tmp_ipa):
+            os.remove(tmp_ipa)
+        return False, True
+
+    # دڵنیابوونەوە لەوەی فایلەکە HTML نییە
+    if os.path.exists(tmp_ipa) and os.path.getsize(tmp_ipa) < 4096:
+        with open(tmp_ipa, "rb") as f:
+            head = f.read(512).lower()
+        if b"<html" in head or b"<!doctype" in head:
+            print("❌ Downloaded file is HTML, removing.")
+            os.remove(tmp_ipa)
+            return False, False
+
+    return True, False
 
 def process_single_app(app_input, ipa_link, app_type):
     ex_name, ex_desc, ex_icon, ex_version, ex_bundle = "", "", "", "", ""
@@ -237,46 +358,10 @@ def process_single_app(app_input, ipa_link, app_type):
             cf.write(local_src + "\n")
     else:
         print("Downloading primary package (IPA)...")
-        # فایلی کاتی کە لە upload.html بۆ تاگی "uploads" بەرزکراوەتەوە — دوای کار دەسڕدرێتەوە
         if "/releases/download/uploads/" in ipa_link:
             with open("uploads_consumed_assets.txt", "a", encoding="utf-8") as af:
                 af.write(urllib.parse.unquote(ipa_link.split("/releases/download/uploads/")[1].split("?")[0]) + "\n")
-        # هەوڵی چەند جۆر هێدەر دەدات، و کۆدی HTTP ی هەر هەوڵێک چاپ دەکات (پێشتر بێدەنگ شکست دەهێنا)
-        IPA_HEADER_SETS = [
-            ({}, "default"),
-            ({"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 "
-                            "(KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
-              "Referer": "https://vip.appiraq.com/"}, "browser"),
-        ]
-        try:
-            r = None
-            for hdr, label in IPA_HEADER_SETS:
-                cand = requests.get(ipa_link, stream=True, headers=hdr, timeout=(20, 120))
-                print(f"HTTP {cand.status_code} for IPA ({label} headers)")
-                if cand.status_code == 200:
-                    r = cand
-                    break
-                cand.close()
-            if r is None:
-                print(f"❌ IPA download failed: source did not return 200 for {app_input or ipa_link[:80]}")
-            else:
-                cl = int(r.headers.get("Content-Length") or 0)
-                if cl >= MAX_IPA_BYTES:
-                    # پێش دابەزاندن دەزانین گەورەیە، بۆیە هەر دانابەزێت
-                    print(f"⛔ File is {cl / 1024**3:.2f} GB (> 2GB), not downloading.")
-                    oversize = True
-                else:
-                    downloaded = 0
-                    with open(tmp_ipa, "wb") as f:
-                        for chunk in r.iter_content(chunk_size=8192):
-                            downloaded += len(chunk)
-                            if downloaded >= MAX_IPA_BYTES:  # سێرڤەر Content-Length ی نەدابوو
-                                oversize = True
-                                break
-                            f.write(chunk)
-                r.close()
-        except Exception as e:
-            print("Error downloading package:", e)
+        _, oversize = download_ipa_smart(ipa_link, app_input, tmp_ipa)
 
     if os.path.exists(tmp_ipa) and os.path.getsize(tmp_ipa) >= MAX_IPA_BYTES:
         oversize = True
@@ -311,7 +396,7 @@ def process_single_app(app_input, ipa_link, app_type):
                     ex_version = target_app.get('version', '')
                     ex_icon = target_app.get('image', target_app.get('icon', ''))
                     ex_bundle = target_app.get('bundle', target_app.get('bundleIdentifier', ''))
-            
+
             if not ex_name:
                 print("Generic website detected. Extracting metadata...")
                 og_title = soup.find('meta', property='og:title')
@@ -325,9 +410,11 @@ def process_single_app(app_input, ipa_link, app_type):
                     ex_name = ""
         except Exception as e:
             print(f"Website Scraping Error: {e}")
-            
+
         if not ex_name and ipa_meta["name"]:
             ex_name = ipa_meta["name"]
+        if not ex_name:
+            ex_name = extract_name_from_iosgods_url(ipa_link)
         if not ex_name:
             url_parts = [p for p in app_input.split('/') if p and p.lower() not in ['download', 'app', 'game', 'ipa', 'file']]
             if url_parts:
@@ -335,11 +422,11 @@ def process_single_app(app_input, ipa_link, app_type):
     elif app_input:
         ex_name = app_input
     else:
-        ex_name = ipa_meta["name"]  # تەنها فایلی IPA درا -> ناو لە ناو خۆی IPA
+        ex_name = ipa_meta["name"] or extract_name_from_iosgods_url(ipa_link)
 
     if not ex_name:
         ex_name = "Unknown App"
-    
+
     print(f"📝 App Name Detected: {ex_name}")
 
     # =========================================================
@@ -348,7 +435,7 @@ def process_single_app(app_input, ipa_link, app_type):
     search_name = ex_name
     lower_name = ex_name.lower()
     popular_apps = ["tiktok", "youtube", "facebook", "instagram", "twitter", "whatsapp", "snapchat", "spotify", "twitch", "discord", "reddit", "telegram", "messenger", "capcut", "picsart", "pubg", "roblox", "minecraft", "clash"]
-    
+
     for app in popular_apps:
         if app in lower_name:
             search_name = app
@@ -378,21 +465,19 @@ def process_single_app(app_input, ipa_link, app_type):
                 as_icon = app_info.get('artworkUrl512')
                 as_bundle = app_info.get('bundleId')
                 as_version = app_info.get('version')
-                print(f"✅ App Store Match Found for Screenshots.")
+                print("✅ App Store Match Found for Screenshots.")
             else:
                 print("⚠️ No exact match found on App Store.")
     except Exception as e:
         print("App Store search failed:", e)
 
-    # لێرەدا ڕێگریمان کردووە ناوی ڕاستەقینە بڕوات
     final_name = ex_name
     final_desc = ex_desc or "Awesome App! Downloaded from AshteMobile."
 
     slug = make_slug(final_name)
     final_bundle = ipa_meta["bundle"] or ex_bundle or as_bundle or f"com.ashtemobile.{slug}"
     final_version = ipa_meta["version"] or ex_version or as_version or "1.0"
-    
-    # گرنگ: وێنە سەرەکییەکە تەنها ئەگەر هی خۆی نەبوو ئینجا هی ئەپستۆر بەکاردەهێنێت
+
     icon_to_download = ex_icon if ex_icon else (as_icon if as_icon else "")
 
     os.makedirs("img", exist_ok=True)
@@ -419,7 +504,8 @@ def process_single_app(app_input, ipa_link, app_type):
             if ir.status_code == 200:
                 with open(icon_path, "wb") as f:
                     for chunk in ir.iter_content(1024): f.write(chunk)
-        except: pass
+        except Exception:
+            pass
 
     icon_relative = f"img/{downloaded_icon_name}"
     icon_full_url = f"{base_github_raw}{downloaded_icon_name}"
@@ -442,9 +528,9 @@ def process_single_app(app_input, ipa_link, app_type):
                     with open(screen_path, "wb") as f:
                         for chunk in sr.iter_content(8192): f.write(chunk)
                     final_screenshot_urls.append(f"{base_github_raw_imgg}{screen_filename}")
-            except: pass
+            except Exception:
+                pass
 
-    # ئەگەر سکرینشۆت هەر نەبوو با ئایکۆنەکە دابنێت
     if not final_screenshot_urls and icon_full_url:
         final_screenshot_urls = [icon_full_url]
 
@@ -492,7 +578,7 @@ def process_single_app(app_input, ipa_link, app_type):
             "size": final_size_bytes,
             "buildVersion": None,
             "minOSVersion": ipa_meta["minos"] or "14.0",
-            "screenshots": final_screenshot_urls 
+            "screenshots": final_screenshot_urls
         }]
     }
 
@@ -510,7 +596,7 @@ pairs = [
 generated_apps = []
 
 for idx, (url, ipa) in enumerate(pairs, 1):
-    if ipa:  # ناو/لینکی پەڕە ئارەزوومەندانەیە — ئەگەر بەتاڵ بێت ناو لە ناو IPA وەردەگیرێت
+    if ipa:
         print(f"\n--- Processing App {idx} ---")
         res = process_single_app(url, ipa, app_type)
         if res:
