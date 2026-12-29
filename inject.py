@@ -1,118 +1,135 @@
-import sys
-import os
-import zipfile
-import shutil
 import glob
+import os
 import plistlib
+import shutil
+import zipfile
 import lief
 
-def inject():
-    ipa_list = glob.glob("ipas/*.ipa")
+DYLIBS = [
+    "AlertAshte.dylib",
+    "ashte1.dylib",
+    "ashte2.dylib",
+    "ashte3.dylib",
+    "ashte4.dylib",
+]
+
+
+def inject_library(binary_path: str, load_path: str) -> bool:
+    if not os.path.isfile(binary_path) or os.path.islink(binary_path):
+        return False
+    parsed = lief.MachO.parse(binary_path)
+    if not parsed:
+        return False
+
+    changed = False
+    for arch in parsed:
+        existing = {lib.name for lib in arch.libraries}
+        if load_path not in existing:
+            arch.add_library(load_path)
+            changed = True
+
+    if changed:
+        parsed.write(binary_path)
+        os.chmod(binary_path, 0o755)
+    return changed
+
+
+def zip_directory_preserve_mode(src_dir: str, out_zip: str) -> None:
+    with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for root, _, files in os.walk(src_dir):
+            for name in files:
+                full_path = os.path.join(root, name)
+                rel_path = os.path.relpath(full_path, src_dir).replace("\\", "/")
+                info = zipfile.ZipInfo(rel_path)
+                info.compress_type = zipfile.ZIP_DEFLATED
+                mode = os.stat(full_path).st_mode & 0o777
+                info.external_attr = (stat_mode := (0o100000 | mode)) << 16
+                with open(full_path, "rb") as f:
+                    zf.writestr(info, f.read())
+
+
+def inject() -> None:
+    ipa_list = sorted(glob.glob("ipas/*.ipa"))
     if not ipa_list:
         print("هیچ فایلێکی IPA نەدۆزرایەوە!")
         return
 
-    # لێرەدا ناوەکەمان گۆڕی بۆ AlertAshte.dylib بۆ ئەوەی لەگەڵ فایلەکانی تر یەکبگرێتەوە
-    dylib_file = "AlertAshte.dylib"
-
-    if not os.path.exists(dylib_file):
-        print(f"{dylib_file} لە پەڕەی سەرەکی نەدۆزرایەوە!")
+    available_dylibs = [d for d in DYLIBS if os.path.isfile(d)]
+    if not available_dylibs:
+        print("هیچ فایلێکی .dylib لە فۆڵدەری سەرەکیدا نەدۆزرایەوە!")
         return
 
-    # لێرەدا فەرمانمان پێ کردووە کە بەسەر هەموو یارییەکاندا بگەڕێت
+    work_dir = "extracted_ipa"
+
     for target_ipa in ipa_list:
         print(f"\nدەستپێکردنی کار لەسەر: {target_ipa}")
-        work_dir = "extracted_ipa"
         if os.path.exists(work_dir):
             shutil.rmtree(work_dir)
         os.makedirs(work_dir, exist_ok=True)
 
-        with zipfile.ZipFile(target_ipa, 'r') as zip_ref:
+        with zipfile.ZipFile(target_ipa, "r") as zip_ref:
             zip_ref.extractall(work_dir)
 
         payload_dir = os.path.join(work_dir, "Payload")
-        app_folders = [f for f in os.listdir(payload_dir) if f.endswith(".app")]
+        app_folders = [f for f in os.listdir(payload_dir) if f.endswith(".app")] if os.path.isdir(payload_dir) else []
         if not app_folders:
             print(f"فۆڵدەری .app نەدۆزرایەوە لە {target_ipa}!")
-            continue # لەبری وەستان، دەچێتە سەر یارییەکەی دواتر
+            continue
 
         app_dir = os.path.join(payload_dir, app_folders[0])
         plist_path = os.path.join(app_dir, "Info.plist")
         exec_name = None
-        
-        if os.path.exists(plist_path):
+
+        if os.path.isfile(plist_path):
             try:
                 with open(plist_path, "rb") as fp:
                     pl = plistlib.load(fp)
-                    
+
                 exec_name = pl.get("CFBundleExecutable")
-                orig_display = pl.get("CFBundleDisplayName")
-                orig_name = pl.get("CFBundleName", exec_name)
-                
-                base_name = orig_display if orig_display else orig_name
-                if not base_name: base_name = "App"
-                    
+                base_name = pl.get("CFBundleDisplayName") or pl.get("CFBundleName") or exec_name or "App"
                 clean_name = str(base_name).replace("✨", "").replace("🌟", "").strip()
                 suffix = " - ashtemobile"
-                
-                if not clean_name.endswith(suffix.strip()) and not clean_name.endswith(suffix):
+
+                if not clean_name.endswith(suffix.strip()):
                     new_name = f"{clean_name}{suffix}"
                     pl["CFBundleDisplayName"] = new_name
                     pl["CFBundleName"] = new_name
-                    
                     with open(plist_path, "wb") as fp:
                         plistlib.dump(pl, fp)
-                    
+
                 for strings_file in glob.glob(os.path.join(app_dir, "**", "InfoPlist.strings"), recursive=True):
-                    os.remove(strings_file)
-                    
+                    if os.path.isfile(strings_file):
+                        os.remove(strings_file)
             except Exception as e:
-                pass
+                print(f"⚠️ هەڵە لە Info.plist: {e}")
 
         if not exec_name:
             exec_name = os.path.splitext(app_folders[0])[0]
 
-        # فێڵکردن لە ESign: ناوەکەمان گۆڕی بۆ ناوێکی فەرمی سیستەم
-        fake_official_name = "libswiftCoreGraphics.dylib"
-        target_dylib = os.path.join(app_dir, fake_official_name)
-        shutil.copy2(dylib_file, target_dylib)
-        os.chmod(target_dylib, 0o755)
-
-        dylib_load_path = f"@executable_path/{fake_official_name}"
-
-        def inject_to_binary(binary_path):
-            if not os.path.exists(binary_path): return
-            try:
-                parsed = lief.MachO.parse(binary_path)
-                if parsed:
-                    injected = False
-                    for arch in parsed:
-                        existing = [lib.name for lib in arch.libraries]
-                        if dylib_load_path not in existing:
-                            arch.add_library(dylib_load_path)
-                            injected = True
-                    if injected:
-                        parsed.write(binary_path)
-                        os.chmod(binary_path, 0o755)
-            except Exception as e:
-                pass
-
         main_exec = os.path.join(app_dir, exec_name)
-        inject_to_binary(main_exec)
+        if not os.path.isfile(main_exec):
+            print(f"⚠️ فایلی جێبەجێکەر نەدۆزرایەوە: {main_exec}")
+            continue
 
-        frameworks_dir = os.path.join(app_dir, "Frameworks")
-        if os.path.exists(frameworks_dir):
-            for fw in os.listdir(frameworks_dir):
-                if fw.endswith(".framework") or fw.endswith(".dylib"):
-                    fw_name = os.path.splitext(fw)[0]
-                    fw_exec_path = os.path.join(frameworks_dir, fw, fw_name) if fw.endswith(".framework") else os.path.join(frameworks_dir, fw)
-                    inject_to_binary(fw_exec_path)
+        for dylib_name in available_dylibs:
+            dest_dylib = os.path.join(app_dir, dylib_name)
+            shutil.copy2(dylib_name, dest_dylib)
+            os.chmod(dest_dylib, 0o755)
+            load_path = f"@executable_path/{dylib_name}"
+            try:
+                added = inject_library(main_exec, load_path)
+                print(f"  - {dylib_name}: {'inject کرا' if added else 'پێشتر هەبوو یان نەگونجا'}")
+            except Exception as e:
+                print(f"  - {dylib_name}: هەڵە لە inject -> {e}")
 
-        os.remove(target_ipa)
-        shutil.make_archive("repacked", 'zip', work_dir)
-        shutil.move("repacked.zip", target_ipa)
+        tmp_zip = f"{target_ipa}.repack.zip"
+        if os.path.exists(tmp_zip):
+            os.remove(tmp_zip)
+        zip_directory_preserve_mode(work_dir, tmp_zip)
+        os.replace(tmp_zip, target_ipa)
         shutil.rmtree(work_dir)
         print(f"پڕۆسەی بەستنەوەی {target_ipa} بە سەرکەوتوویی کۆتایی هات!")
+
 
 if __name__ == "__main__":
     inject()
