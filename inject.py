@@ -59,7 +59,7 @@ def inject() -> None:
             if os.path.isfile(dylib_name) and dylib_name not in selected_dylibs:
                 selected_dylibs.append(dylib_name)
     else:
-        # Ø¦ÛÚ¯ÛØ± Ø¦ÛÙÛÛ Ø³ÛØ±ÛÙÛ No Ø¨ÛØªØ ØªÛÙÙØ§ Ø¦ÛÙØ§ÙÛÛ Ø®ÙØ§Ø±ÛÙÛ Ú©Û Yes Ú©Ø±Ø§ÙÙ Ø¯ÛÚÙÛ ÙØ§Ù ÛØ§Ø±Û (Ù¡ Ø¯Ø§ÙÛØ Ù¢ Ø¯Ø§ÙÛØ ÛØ§Ù ÙÛØ± ÚÛÙØ¯ÛÚ©)
+        # Ø¦ÛÚ¯ÛØ± Ø¦ÛÙÛÛ Ø³ÛØ±ÛÙÛ No Ø¨ÛØªØ ØªÛÙÙØ§ Ø¦ÛÙØ§ÙÛÛ Ø®ÙØ§Ø±ÛÙÛ Ú©Û Yes Ú©Ø±Ø§ÙÙ Ø¯ÛÚÙÛ ÙØ§Ù ÛØ§Ø±Û
         for dylib_name, env_key in EXTRA_DYLIB_ENV_MAP:
             if os.environ.get(env_key, "No").strip().lower() == "yes" and os.path.isfile(dylib_name):
                 selected_dylibs.append(dylib_name)
