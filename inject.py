@@ -50,7 +50,7 @@ def zip_directory_preserve_mode(src_dir: str, out_zip: str) -> None:
 
 
 def inject() -> None:
-    all_five_yes = os.environ.get("DYLIB_ALL_FIVE", "No").strip().lower() == "yes"
+    all_five_yes = os.environ.get("DYLIB_ALL_FIVE", "Yes").strip().lower() == "yes"
     alert_only_yes = os.environ.get("DYLIB_ALERT_ONLY", "No").strip().lower() == "yes"
 
     selected_dylibs = []
