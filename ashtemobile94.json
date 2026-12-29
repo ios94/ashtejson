@@ -10,6 +10,51 @@
     "headerURL": "https://ashtemobile.site/logo.png",
     "apps": [
         {
+            "id": 1948882521,
+            "name": "Idle Lumber Empire - Wood Game",
+            "version": "1.13.41",
+            "size": 151555029,
+            "icon": "img/idlelumberempirewoodgame.jpg",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/idlelumberempirewoodgame.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/idlelumberempirewoodgame.ipa",
+            "bundleIdentifier": "com.lumber.inc",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "- Freeze Currencies\n- No Ads",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/idlelumberempirewoodgame.jpg",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/idlelumberempirewoodgame_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/idlelumberempirewoodgame_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/idlelumberempirewoodgame_screen_3.jpg"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/idlelumberempirewoodgame_screen_1.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/idlelumberempirewoodgame_screen_2.jpg",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/idlelumberempirewoodgame_screen_3.jpg"
+            ],
+            "versions": [
+                {
+                    "version": "1.13.41",
+                    "date": "2026-12-29T16:11:49+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/idlelumberempirewoodgame.ipa",
+                    "size": 151555029,
+                    "buildVersion": null,
+                    "minOSVersion": "15.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/idlelumberempirewoodgame_screen_1.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/idlelumberempirewoodgame_screen_2.jpg",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/idlelumberempirewoodgame_screen_3.jpg"
+                    ]
+                }
+            ]
+        },
+        {
             "id": 1464474376,
             "name": "Happy Spa: Beauty Salon Game",
             "version": "2.2.1",
@@ -2051,51 +2096,6 @@
                     "minOSVersion": "26.0",
                     "screenshots": [
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/img/pillarsofdust.jpg"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 1948882521,
-            "name": "Idle Lumber Empire - Wood Game",
-            "version": "1.13.4",
-            "size": 149003867,
-            "icon": "img/idlelumberempirewoodgame.jpg",
-            "badge": "",
-            "type": "games",
-            "install_url": "https://github.com/ios94/ashtejson/releases/download/V2/idlelumberempirewoodgame.ipa",
-            "download_url": "https://github.com/ios94/ashtejson/releases/download/V2/idlelumberempirewoodgame.ipa",
-            "bundleIdentifier": "com.lumber.inc",
-            "marketplaceID": "",
-            "developerName": "AshteMobile",
-            "subtitle": "Awesome App",
-            "localizedDescription": "- Freeze Currencies\n- No Ads",
-            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/idlelumberempirewoodgame.jpg",
-            "tintColor": "#04ecfc",
-            "category": "games",
-            "screenshotURLs": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/idlelumberempirewoodgame_screen_1.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/idlelumberempirewoodgame_screen_2.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/idlelumberempirewoodgame_screen_3.jpg"
-            ],
-            "screenshots": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/idlelumberempirewoodgame_screen_1.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/idlelumberempirewoodgame_screen_2.jpg",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/idlelumberempirewoodgame_screen_3.jpg"
-            ],
-            "versions": [
-                {
-                    "version": "1.13.4",
-                    "date": "2026-12-14T16:17:49+00:00",
-                    "localizedDescription": null,
-                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V2/idlelumberempirewoodgame.ipa",
-                    "size": 149003867,
-                    "buildVersion": null,
-                    "minOSVersion": "15.0",
-                    "screenshots": [
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/idlelumberempirewoodgame_screen_1.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/idlelumberempirewoodgame_screen_2.jpg",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/idlelumberempirewoodgame_screen_3.jpg"
                     ]
                 }
             ]
