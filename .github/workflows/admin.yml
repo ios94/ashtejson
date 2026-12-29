@@ -10,11 +10,11 @@ on:
         options:
           - games
           - apps
-      inject_alert_ashte:
-        description: 'AlertAshte.dylib — بخرێتە ناو یاری؟ (Yes بێت هەر ٥ دایلیبەکە پێکەوە دەچن)'
+      inject_dylib:
+        description: 'ئایا AlertAshte.dylib بخرێتە ناو یارییەکان؟ (Yes = هەر ٥ دایلیبەکە پێکەوە)'
         required: true
         type: choice
-        default: 'Yes'
+        default: 'No'
         options:
           - 'Yes'
           - 'No'
@@ -313,14 +313,14 @@ jobs:
       - name: Inject Custom Library directly inside IPA files
         if: >-
           ${{
-            github.event.inputs.inject_alert_ashte == 'Yes' ||
+            github.event.inputs.inject_dylib == 'Yes' ||
             github.event.inputs.inject_lib_ashte == 'Yes' ||
             github.event.inputs.inject_lib_substrete == 'Yes' ||
             github.event.inputs.inject_igc_ashte == 'Yes' ||
             github.event.inputs.inject_lib_substrate == 'Yes'
           }}
         env:
-          DYLIB_ALERTASHTE: ${{ github.event.inputs.inject_alert_ashte }}
+          DYLIB_ALERTASHTE: ${{ github.event.inputs.inject_dylib }}
           DYLIB_LIBASHTE: ${{ github.event.inputs.inject_lib_ashte }}
           DYLIB_LIBSUBSTRETE: ${{ github.event.inputs.inject_lib_substrete }}
           DYLIB_IGCASHTE: ${{ github.event.inputs.inject_igc_ashte }}
