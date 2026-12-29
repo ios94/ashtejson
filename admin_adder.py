@@ -25,7 +25,7 @@ CONSUMED_FILE = "uploads_consumed.txt"
 MAX_IPA_BYTES = 2147483648 - 1024 * 1024  # 2GiB - 1MB
 FAILED_FILE = "ashte_failed.txt"
 
-# === بەشی نوێکردنەوەی جەیسۆن بە شێوەی پارێزراو (بێ تێکدان و بێ سڕینەوە) ===
+# === بەشی نوێکردنەوەی جەیسۆن بە شێوەی پارێزراو + هێنانی یارییە نوێیەکان بۆ ڕیزی یەکەم ===
 if len(sys.argv) > 1 and sys.argv[1] == "update_json":
     if not os.path.exists("temp_app.json"):
         exit(0)
@@ -58,7 +58,6 @@ if len(sys.argv) > 1 and sys.argv[1] == "update_json":
     main_data = load_valid_catalog(json_file)
     bak_data = load_valid_catalog(backup_file)
 
-    # ئەگەر یەکێکیان تێکچووبێت، لەوی تر دەیهێنێتەوە؛ ئەگەر هەردووکیان تێکچووبن، ڕادەوەستێت
     if main_data is None and bak_data is None:
         print("⛔ Guard: both JSON files are missing or invalid. Refusing to write.")
         exit(1)
@@ -67,7 +66,6 @@ if len(sys.argv) > 1 and sys.argv[1] == "update_json":
     main_apps = list((main_data or {}).get("apps") or [])
     bak_apps = list((bak_data or {}).get("apps") or [])
 
-    # گەورەترین لیستی دروست هەڵدەبژێردرێت بۆ ئەوەی هیچ کات لیستە کۆنەکە نەپووکێتەوە
     primary_apps = main_apps if len(main_apps) >= len(bak_apps) else bak_apps
     secondary_apps = bak_apps if primary_apps is main_apps else main_apps
 
@@ -87,7 +85,6 @@ if len(sys.argv) > 1 and sys.argv[1] == "update_json":
             seen[k] = len(merged)
             merged.append(dict(app))
 
-    # ئەگەر لە لیستە دووەمەکەدا یارییەک هەبێت کە لە یەکەمەکەدا نەبێت، زیاد دەکرێت
     for app in secondary_apps:
         k = key_of(app)
         if k and k not in seen:
@@ -96,24 +93,26 @@ if len(sys.argv) > 1 and sys.argv[1] == "update_json":
 
     old_count = len(merged)
 
-    # زیادکردن یان نوێکردنەوەی یارییە نوێیەکان لە سەرەتا بە پاراستنی idی کۆن
-    for new_app in reversed(new_apps):
+    # هێنانی هەموو یارییە نوێیەکان بۆ ڕیزی یەکەم (تەنانەت ئەگەر پێشتر لە لیستەکەدا بووبن)
+    updated_first = []
+    seen_new = set()
+    for new_app in new_apps:
         if not isinstance(new_app, dict):
             continue
         k = key_of(new_app)
-        if not k:
+        if not k or k in seen_new:
             continue
+        seen_new.add(k)
         item = dict(new_app)
         if k in seen:
             old_item = merged[seen[k]]
-            if old_item.get("id") and not item.get("id"):
+            if old_item.get("id"):
                 item["id"] = old_item["id"]
-            elif old_item.get("id"):
-                item["id"] = old_item["id"]
-            merged[seen[k]] = item
-        else:
-            merged.insert(0, item)
+            merged.pop(seen[k])
             seen = {key_of(x): i for i, x in enumerate(merged) if key_of(x)}
+        updated_first.append(item)
+
+    merged = updated_first + merged
 
     # Guard: ئەگەر پێشتر کاتالۆگ گەورە بوو و بە هەر هۆکارێک کەم بووەوە، مەنووسە
     if old_count > 5 and len(merged) < old_count:
@@ -127,7 +126,6 @@ if len(sys.argv) > 1 and sys.argv[1] == "update_json":
                 output[k] = v
     output["apps"] = merged
 
-    # دڵنیابوون لەوەی JSONی کۆتایی 100% دروستە پێش جێگرتنەوە
     serialized = json.dumps(output, ensure_ascii=False, indent=4)
     json.loads(serialized)
 
@@ -137,7 +135,7 @@ if len(sys.argv) > 1 and sys.argv[1] == "update_json":
             f.write(serialized)
         os.replace(tmp, target)
 
-    print(f"✅ JSON safe update complete: {len(merged)} apps (was {old_count}).")
+    print(f"✅ JSON safe update complete: {len(merged)} apps (was {old_count}), {len(updated_first)} moved to top.")
     exit(0)
 
 
