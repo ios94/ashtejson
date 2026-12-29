@@ -4,25 +4,29 @@ ashte_sync.py - یارییەکان لە ماڵپەڕی ashtemobile.tututweak.com
 
 بەکارهێنان:
   python ashte_sync.py prepare          -> دەبینێتەوە + ashte_queue.json دروست دەکات
-  python ashte_sync.py batch <ژمارە>    -> ١٠ یاری لە queue وەردەگرێت و admin_adder.py ی لەسەر دەکات
+  python ashte_sync.py batch <ژمارە>    -> ٨ یاری لە queue وەردەگرێت و admin_adder.py ی لەسەر دەکات
 """
 import base64
 import json
 import os
 import re
+import runpy
 import subprocess
-import hashlib
-import unicodedata
 import sys
-import time
 import urllib.parse
+import zipfile
 
 import requests
 
-SITE_URL = os.environ.get("SITE_URL", "https://ashtemobile.tututweak.com/index.html").strip()
+SITE_URL = os.environ.get("SITE_URL", "https://udhdhdh.xyz").strip()
+SITE_COOKIE = os.environ.get("SITE_COOKIE", "").strip()      # ئارەزوومەندانە: لە GitHub Secrets
+SITE_AUTH = os.environ.get("SITE_AUTH_HEADER", "").strip()   # ئارەزوومەندانە: وەک "Bearer xxxx"
 DATA_URL = os.environ.get("DATA_URL", "").strip()
+SITE_USER = os.environ.get("SITE_USER", "").strip()          # لە GitHub Secrets
+SITE_PASS = os.environ.get("SITE_PASS", "")                  # لە GitHub Secrets
+SESSION = requests.Session()  # کووکیی لۆگین لێرە دەمێنێتەوە
 LIMIT = int(os.environ.get("LIMIT", "0") or 0)  # 0 = هەموو یارییەکان
-BATCH_SIZE = 10  # admin_adder.py تەنها ١٠ یاری پێکەوە وەردەگرێت
+BATCH_SIZE = 8  # هاوتای MAX_APPS لە admin_adder.py (زیاتر لەمە پشتگوێ دەخرێت)
 
 JSON_FILE = base64.b64decode("YXNodGVtb2JpbGU5NC5qc29u").decode()
 QUEUE_FILE = "ashte_queue.json"
@@ -32,6 +36,10 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
                   "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 }
+if SITE_COOKIE:
+    HEADERS["Cookie"] = SITE_COOKIE
+if SITE_AUTH:
+    HEADERS["Authorization"] = SITE_AUTH
 
 NAME_KEYS = ("name", "title", "app_name", "appName")
 IPA_KEYS = ("downloadURL", "download_url", "install_url", "ipa", "ipa_url", "ipaUrl",
@@ -41,14 +49,58 @@ LIST_KEYS = ("apps", "games", "data", "items", "results", "list")
 
 
 # ----------------------------------------------------------------- دۆزینەوەی فیدەکە
+LOGIN_MSG = ("❌ ماڵپەڕەکە داوای چوونەژوورەوە دەکات. SITE_COOKIE یان SITE_AUTH_HEADER "
+             "لە GitHub Secrets دابنێ (یان نوێی بکەرەوە ئەگەر بەسەرچووە).")
+
+
+def site_get(url, timeout=20, stream=False):
+    """کووکی و تۆکن تەنها بۆ ماڵپەڕەکەی خۆت (و DATA_URL) دەنێرێت"""
+    trusted = {urllib.parse.urlsplit(u).netloc for u in (SITE_URL, DATA_URL) if u}
+    headers = dict(HEADERS)
+    if urllib.parse.urlsplit(url).netloc not in trusted:
+        headers.pop("Cookie", None)
+        headers.pop("Authorization", None)
+    return SESSION.get(url, headers=headers, timeout=timeout, stream=stream)
+
+
+def login():
+    """وەک فۆرمی ماڵپەڕەکە: POST /login بە username و password"""
+    if not (SITE_USER and SITE_PASS):
+        return
+    url = urllib.parse.urljoin(SITE_URL, "/login")
+    r = SESSION.post(url, data={"username": SITE_USER, "password": SITE_PASS},
+                     headers={**HEADERS, "Referer": url}, timeout=30)
+    if not r.ok or urllib.parse.urlsplit(r.url).path.startswith("/login"):
+        sys.exit(f"❌ لۆگین سەرکەوتوو نەبوو (HTTP {r.status_code}). SITE_USER و SITE_PASS بپشکنە.")
+    print("✅ لۆگین سەرکەوتوو بوو")
+
+
+def check_dl(url):
+    """پێش دابەزاندن دڵنیا دەبێتەوە کە لینکی /dl/ دوای لۆگین فایل دەدات"""
+    try:
+        with site_get(url, timeout=30, stream=True) as r:
+            if needs_login(r):
+                sys.exit(LOGIN_MSG)
+            if not r.ok or "text/html" in r.headers.get("Content-Type", ""):
+                print(f"⚠️ لینکی دابەزاندنی یەکەم فایل نادات (HTTP {r.status_code})")
+    except requests.RequestException as e:
+        print(f"⚠️ نەتوانرا لینکی دابەزاندن بپشکنرێت: {type(e).__name__}")
+
+
+def needs_login(r):
+    return r.status_code in (401, 403) or urllib.parse.urlsplit(r.url).path.startswith("/login")
+
 def candidates_from_site(site_url):
     """لە index.html و فایلە JS ـەکانی ئەو لینکانە دەدۆزێتەوە کە داتاکەی لێ دەهێنرێت"""
     found = []
-    html = requests.get(site_url, headers=HEADERS, timeout=20).text
+    r = site_get(site_url)
+    if needs_login(r):
+        sys.exit(LOGIN_MSG)
+    html = r.text
     blobs = [html]
     for src in re.findall(r'<script[^>]+src=["\']([^"\']+)["\']', html, re.I):
         try:
-            blobs.append(requests.get(urllib.parse.urljoin(site_url, src), headers=HEADERS, timeout=20).text)
+            blobs.append(site_get(urllib.parse.urljoin(site_url, src)).text)
         except Exception:
             pass
     for blob in blobs:
@@ -58,7 +110,8 @@ def candidates_from_site(site_url):
             found.append(m)
     found = [urllib.parse.urljoin(site_url, u) for u in found if "${" not in u]
     # فایلە باوەکان وەک پاشەکشە
-    for guess in ("apps.json", "games.json", "data.json", "ashtemobile.json", "source.json", "list.json"):
+    for guess in ("apps.json", "games.json", "data.json", "ashtemobile.json", "source.json", "list.json",
+                  "api/games", "api/apps", "api/list", "api/files", "api/items"):
         found.append(urllib.parse.urljoin(site_url, guess))
     seen, out = set(), []
     for u in found:
@@ -87,70 +140,13 @@ def find_item_list(node):
     return None
 
 
-MAX_PAGES = 400  # 400 پەڕە x 100 = 40,000 یاری، زیاتر لە پێویست
-
-
-def fetch_items(url):
-    r = requests.get(url, headers=HEADERS, timeout=60)
-    if r.status_code != 200:
-        return None
-    items = find_item_list(r.json())
-    if items and any(k in items[0] for k in NAME_KEYS):
-        return items
-    return None
-
-
-def load_paged(url_template):
-    """ئەگەر لینکەکە page= ی تێدا بوو، هەموو پەڕەکان (1، 2، 3 ...) دەهێنێت تا بەتاڵ دەبێت"""
-    all_items, seen = [], set()
-    for page in range(1, MAX_PAGES + 1):
-        url = re.sub(r"page=[^&]*", f"page={page}", url_template, count=1)
-        items = None
-        for attempt in range(3):  # ئەگەر سێرڤەر کێشەی هەبوو سێ جار هەوڵ دەدات
-            try:
-                items = fetch_items(url)
-                break
-            except Exception as e:
-                print(f"⚠️ page {page} attempt {attempt + 1} failed: {e}")
-                time.sleep(3)
-        if not items and all_items:
-            # ڕەنگە کێشەی کاتی سێرڤەر بێت: چەند جار دووبارە هەوڵ دەدات پێش ئەوەی بڵێت پەڕەی کۆتاییە
-            for retry in range(2):
-                time.sleep(5)
-                try:
-                    items = fetch_items(url)
-                except Exception:
-                    items = None
-                if items:
-                    break
-        if not items:
-            print(f"📄 page {page}: empty -> end of feed (total {len(all_items)})")
-            break  # پەڕەی کۆتایی (بەتاڵ) یان کێشە
-        new = 0
-        for it in items:
-            key = pick(it, NAME_KEYS).lower() + "|" + pick_ipa(it)
-            if key not in seen:
-                seen.add(key)
-                all_items.append(it)
-                new += 1
-        if page <= 3 or page % 10 == 0 or new == 0:
-            print(f"📄 page {page}: {len(items)} items, +{new} new, total {len(all_items)}")
-        if new == 0:  # سێرڤەر page ی پشتگوێ خستووە و هەمان لیست دەداتەوە
-            break
-    return all_items
-
-
 def load_feed():
-    if DATA_URL and "page=" in DATA_URL:
-        items = load_paged(DATA_URL)
-        if items:
-            print(f"✅ Feed found (paged): {len(items)} items total")
-            return items
-        print("⚠️ Paged feed returned nothing, trying the normal way...")
     urls = [DATA_URL] if DATA_URL else candidates_from_site(SITE_URL)
     for u in urls:
         try:
-            r = requests.get(u, headers=HEADERS, timeout=60)
+            r = site_get(u, timeout=60)
+            if DATA_URL and needs_login(r):
+                sys.exit(LOGIN_MSG)
             if r.status_code != 200:
                 continue
             items = find_item_list(r.json())
@@ -172,20 +168,40 @@ def pick(d, keys):
     return ""
 
 
+UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I)
+
+
+def abs_url(v):
+    v = v.strip()
+    if v.startswith("/"):
+        v = urllib.parse.urljoin(SITE_URL, v)
+    return v
+
+
+def is_dl(v):
+    v = v.lower()
+    return v.startswith("http") and (".ipa" in v or "/dl/" in v)
+
+
 def pick_ipa(d):
+    """لینکی دابەزاندن: https://udhdhdh.xyz/dl/<uuid>  یان  /dl/<uuid>  یان تەنها <uuid>"""
     for k in IPA_KEYS:
         v = d.get(k)
-        if isinstance(v, str) and v.lower().startswith("http") and ".ipa" in v.lower():
-            return v.strip()
+        if isinstance(v, str) and is_dl(abs_url(v)):
+            return abs_url(v)
     vs = d.get("versions")
     if isinstance(vs, list) and vs and isinstance(vs[0], dict):
         v = pick(vs[0], ("downloadURL", "download_url", "url"))
         if v.lower().startswith("http"):
             return v
+    for k in ("uuid", "id", "dl", "dl_id", "file_id", "token"):  # تەنها ناسنامە
+        v = d.get(k)
+        if isinstance(v, str) and UUID_RE.match(v.strip()):
+            return urllib.parse.urljoin(SITE_URL, f"/dl/{v.strip()}")
     for k in IPA_KEYS:  # دوا هەوڵ: هەر لینکێک
         v = d.get(k)
-        if isinstance(v, str) and v.lower().startswith("http"):
-            return v.strip()
+        if isinstance(v, str) and abs_url(v).lower().startswith("http"):
+            return abs_url(v)
     return ""
 
 
@@ -215,6 +231,7 @@ def failed_names():
 
 
 def prepare():
+    login()
     games = normalize(load_feed())
     skip = existing_names() | failed_names()
     queue, seen = [], set()
@@ -226,6 +243,8 @@ def prepare():
         queue.append(g)
     if LIMIT:
         queue = queue[:LIMIT]
+    if queue:
+        check_dl(queue[0]["ipa"])
     with open(QUEUE_FILE, "w", encoding="utf-8") as f:
         json.dump(queue, f, ensure_ascii=False, indent=2)
     n = (len(queue) + BATCH_SIZE - 1) // BATCH_SIZE
@@ -237,12 +256,15 @@ def prepare():
 
 
 def slug_of(name):
-    """هەمان make_slug ی admin_adder.py ـە: تەنها ئینگلیزی/ژمارە، ئەگەر نەبوو hash"""
-    ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
-    s = "".join(c for c in ascii_name if c.isalnum()).lower()
-    if not s:
-        s = "app" + hashlib.md5(name.strip().encode("utf-8")).hexdigest()[:10]
-    return s
+    return "".join(c for c in name if c.isalnum()).lower()
+
+
+def adder():
+    """admin_adder.py بە هەمان لۆگینەوە دەخاتە کار، بەبێ دەستکاریکردنی"""
+    login()
+    requests.Session = lambda: SESSION  # کووکییەکان تەنها بۆ ماڵپەڕی خۆت دەنێردرێن
+    sys.argv = ["admin_adder.py"]
+    runpy.run_path("admin_adder.py", run_name="__main__")
 
 
 def batch(i):
@@ -257,25 +279,24 @@ def batch(i):
         env[f"APP{n}_IPA"] = chunk[n - 1]["ipa"] if n <= len(chunk) else ""
     if os.path.exists("temp_app.json"):
         os.remove("temp_app.json")
-    rc = subprocess.run([sys.executable, "admin_adder.py"], env=env).returncode
-    if rc != 0:  # نموونە: هەموو یارییەکانی ئەم پارچەیە گەورەتر بوون لە 2GB
-        print("⚠️ Nothing usable in this batch (all skipped or failed).")
-        sys.exit(1)
+    subprocess.run([sys.executable, os.path.abspath(__file__), "adder"], env=env, check=True)
 
     with open("temp_app.json", encoding="utf-8") as f:
         apps = json.load(f)
+    descs = {g["name"]: g["desc"] for g in chunk}  # بە ناو، نەک بە ڕیز
     kept = []
-    by_name = {c["name"].strip(): c for c in chunk}
     for app in apps:
-        src = by_name.get(app["name"].strip(), {"desc": ""})
-        path = f"ipas/{slug_of(app['name'])}.ipa"
-        if not os.path.exists(path):
+        # هەمان ناوی فایل کە admin_adder.py دروستی کردووە (بۆ ناوی کوردی/عەرەبیش)
+        path = "ipas/" + app["install_url"].rsplit("/", 1)[1]
+        if not zipfile.is_zipfile(path):
+            if os.path.exists(path):
+                os.remove(path)
             print(f"⚠️ IPA download failed, skipped: {app['name']}")
             with open(FAILED_FILE, "a", encoding="utf-8") as ff:
                 ff.write(app["name"] + "\n")
             continue
-        if src["desc"]:  # وەسفی ڕاستەقینەی ماڵپەڕەکە (مۆدەکان) بپارێزە
-            app["localizedDescription"] = src["desc"]
+        if descs.get(app["name"]):  # وەسفی ڕاستەقینەی ماڵپەڕەکە بپارێزە
+            app["localizedDescription"] = descs[app["name"]]
         kept.append(app)
     if not kept:
         print("⚠️ Nothing usable in this batch.")
@@ -285,56 +306,11 @@ def batch(i):
     print(f"✅ Batch {i}: {len(kept)}/{len(chunk)} games ready.")
 
 
-MAX_IPA_BYTES = 2147483648 - 1024 * 1024
-
-
-def filter_size():
-    """دوای inject: ئەو IPA ـانەی لە 2GB گەورەترن دەسڕێتەوە و لە temp_app.json ـیش لایاندەبات"""
-    with open("temp_app.json", encoding="utf-8") as f:
-        apps = json.load(f)
-    kept = []
-    for app in apps:
-        path = f"ipas/{slug_of(app['name'])}.ipa"
-        if not os.path.exists(path):
-            continue
-        size = os.path.getsize(path)
-        if size >= MAX_IPA_BYTES:
-            print(f"⛔ {app['name']} is {size / 1024**3:.2f} GB (> 2GB), skipped.")
-            os.remove(path)
-            with open(FAILED_FILE, "a", encoding="utf-8") as ff:
-                ff.write(app["name"] + "\n")
-            continue
-        kept.append(app)
-    if not kept:
-        print("⚠️ Nothing left to upload in this batch.")
-        sys.exit(1)
-    with open("temp_app.json", "w", encoding="utf-8") as f:
-        json.dump(kept, f, ensure_ascii=False, indent=4)
-    print(f"✅ {len(kept)} file(s) ready to upload.")
-
-
-def prune():
-    """ئەو یارییانەی IPA ـەکەیان بەرز نەکرایەوە (فایلەکە سڕاوەتەوە) لە temp_app.json لادەبات"""
-    with open("temp_app.json", encoding="utf-8") as f:
-        apps = json.load(f)
-    kept = [a for a in apps if os.path.exists(f"ipas/{slug_of(a['name'])}.ipa")]
-    for a in apps:
-        if a not in kept:
-            print(f"⚠️ Upload failed, not added to the source: {a['name']}")
-    if not kept:
-        sys.exit(1)
-    with open("temp_app.json", "w", encoding="utf-8") as f:
-        json.dump(kept, f, ensure_ascii=False, indent=4)
-    print(f"✅ {len(kept)}/{len(apps)} uploaded.")
-
-
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "prepare":
         prepare()
-    elif len(sys.argv) > 1 and sys.argv[1] == "prune":
-        prune()
-    elif len(sys.argv) > 1 and sys.argv[1] == "filter":
-        filter_size()
+    elif len(sys.argv) > 1 and sys.argv[1] == "adder":
+        adder()
     elif len(sys.argv) > 2 and sys.argv[1] == "batch":
         batch(int(sys.argv[2]))
     else:
