@@ -11,7 +11,15 @@ on:
           - games
           - apps
       inject_dylib:
-        description: 'ئایا AlertAshte.dylib بخرێتە ناو یارییەکان؟ (هەر ٥ دایلیبەکە پێکەوە = Yes)'
+        description: 'هەر ٥ دایلیبەکە پێکەوە بخرێتە ناو یارییەکان؟'
+        required: true
+        type: choice
+        default: 'No'
+        options:
+          - 'Yes'
+          - 'No'
+      inject_alert_ashte:
+        description: 'AlertAshte.dylib — بخرێتە ناو یاری؟'
         required: true
         type: choice
         default: 'No'
@@ -254,7 +262,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CHOSEN_TAG: ${{ github.event.inputs.release_tag }}
         run: |
-          # ئایا ئەم ڕیلیزە شوێنی تێدا ماوە؟ (سنووری GitHub: ١٠٠٠ فایل بۆ هەر ڕیلیزێک)
           tag_has_room() {
             t="$1"
             gh release view "$t" >/dev/null 2>&1 || gh release create "$t" --title "$t" --notes "" >/dev/null
@@ -314,13 +321,15 @@ jobs:
         if: >-
           ${{
             github.event.inputs.inject_dylib == 'Yes' ||
+            github.event.inputs.inject_alert_ashte == 'Yes' ||
             github.event.inputs.inject_lib_ashte == 'Yes' ||
             github.event.inputs.inject_lib_substrete == 'Yes' ||
             github.event.inputs.inject_igc_ashte == 'Yes' ||
             github.event.inputs.inject_lib_substrate == 'Yes'
           }}
         env:
-          DYLIB_ALERTASHTE: ${{ github.event.inputs.inject_dylib }}
+          DYLIB_ALL_FIVE: ${{ github.event.inputs.inject_dylib }}
+          DYLIB_ALERT_ONLY: ${{ github.event.inputs.inject_alert_ashte }}
           DYLIB_LIBASHTE: ${{ github.event.inputs.inject_lib_ashte }}
           DYLIB_LIBSUBSTRETE: ${{ github.event.inputs.inject_lib_substrete }}
           DYLIB_IGCASHTE: ${{ github.event.inputs.inject_igc_ashte }}
@@ -349,7 +358,6 @@ jobs:
             echo "خستنە ناوەوەی یارییەکان بۆ ناو سۆرسەکە..."
             python admin_adder.py update_json
 
-            # سڕینەوەی IPA ی ناو uploads/ دوای ئەوەی چووە ناو ڕیلیز (بۆ ئەوەی ڕیپۆ قورس نەبێت)
             if [ -f uploads_consumed.txt ]; then
               while read -r f; do
                 [ -n "$f" ] && git rm -f --ignore-unmatch "$f" || true
