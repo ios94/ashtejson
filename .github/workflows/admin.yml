@@ -11,7 +11,7 @@ on:
           - games
           - apps
       inject_dylib:
-        description: 'ئایا AlertAshte.dylib بخرێتە ناو یارییەکان؟ (Yes = هەر ٥ دایلیبەکە پێکەوە)'
+        description: 'ئایا AlertAshte.dylib بخرێتە ناو یارییەکان؟ (هەر ٥ دایلیبەکە پێکەوە = Yes)'
         required: true
         type: choice
         default: 'No'
