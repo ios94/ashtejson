@@ -56,7 +56,6 @@ def inject() -> None:
     selected_dylibs = []
 
     if all_five_yes:
-        # ÙÛØ± Ù¥ Ø¯Ø§ÛÙÛØ¨ÛÚ©Û Ù¾ÛÚ©ÛÙÛ
         for dylib_name in [ALERT_DYLIB] + [d for d, _ in EXTRA_DYLIB_ENV_MAP]:
             if os.path.isfile(dylib_name) and dylib_name not in selected_dylibs:
                 selected_dylibs.append(dylib_name)
