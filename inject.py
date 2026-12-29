@@ -50,19 +50,23 @@ def zip_directory_preserve_mode(src_dir: str, out_zip: str) -> None:
 
 
 def inject() -> None:
-    alert_yes = os.environ.get("DYLIB_ALERTASHTE", "No").strip().lower() == "yes"
+    all_five_yes = os.environ.get("DYLIB_ALL_FIVE", "No").strip().lower() == "yes"
+    alert_only_yes = os.environ.get("DYLIB_ALERT_ONLY", "No").strip().lower() == "yes"
 
     selected_dylibs = []
-    if alert_yes:
-        # Ø¦ÛÚ¯ÛØ± Ø¦ÛÙÛÛ Ø³ÛØ±ÛÙÛ (AlertAshte.dylib) Yes Ø¨ÛØªØ ÙÛØ± Ù¥ Ø¯Ø§ÛÙÛØ¨ÛÚ©Û Ù¾ÛÚ©ÛÙÛ Ø¯ÛÚÙÛ ÙØ§Ù ÛØ§Ø±Û (ØªÛÙØ§ÙÛØª Ø¦ÛÚ¯ÛØ± Ø¦ÛÙØ§ÙÛ ØªØ± No Ø¨Ù)
+
+    if all_five_yes:
+        # ÙÛØ± Ù¥ Ø¯Ø§ÛÙÛØ¨ÛÚ©Û Ù¾ÛÚ©ÛÙÛ
         for dylib_name in [ALERT_DYLIB] + [d for d, _ in EXTRA_DYLIB_ENV_MAP]:
             if os.path.isfile(dylib_name) and dylib_name not in selected_dylibs:
                 selected_dylibs.append(dylib_name)
     else:
-        # Ø¦ÛÚ¯ÛØ± Ø¦ÛÙÛÛ Ø³ÛØ±ÛÙÛ No Ø¨ÛØªØ ØªÛÙÙØ§ Ø¦ÛÙØ§ÙÛÛ Ø®ÙØ§Ø±ÛÙÛ Ú©Û Yes Ú©Ø±Ø§ÙÙ Ø¯ÛÚÙÛ ÙØ§Ù ÛØ§Ø±Û
+        if alert_only_yes and os.path.isfile(ALERT_DYLIB):
+            selected_dylibs.append(ALERT_DYLIB)
         for dylib_name, env_key in EXTRA_DYLIB_ENV_MAP:
             if os.environ.get(env_key, "No").strip().lower() == "yes" and os.path.isfile(dylib_name):
-                selected_dylibs.append(dylib_name)
+                if dylib_name not in selected_dylibs:
+                    selected_dylibs.append(dylib_name)
 
     if not selected_dylibs:
         print("ÙÛÚ Ø¯Ø§ÛÙÛØ¨ÛÚ© ÙÛÚµÙÛØ¨ÚÛØ±Ø¯Ø±Ø§ÙÛ (Yes) ÛØ§Ù ÙÛ ÙÛÚµØ¯ÛØ±Û Ø³ÛØ±ÛÚ©ÛØ¯Ø§ ÙÛØ¯ÛØ²Ø±Ø§ÛÛÙÛ!")
