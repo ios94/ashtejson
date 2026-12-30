@@ -10,6 +10,54 @@
     "headerURL": "https://ashtemobile.site/logo.png",
     "apps": [
         {
+            "id": 1925614229,
+            "name": "Hungry Shark Evolution",
+            "version": "14.8.2",
+            "size": 227195086,
+            "icon": "img/hungrysharkevolution.jpg",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V1/hungrysharkevolution.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V1/hungrysharkevolution.ipa",
+            "bundleIdentifier": "com.fgol.HungrySharkEvolution",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "- Unlimited Coins\n- Unlimited Gems\n- No Ads",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/hungrysharkevolution.jpg",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/hungrysharkevolution_screen_1.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/hungrysharkevolution_screen_2.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/hungrysharkevolution_screen_3.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/hungrysharkevolution_screen_4.png"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/hungrysharkevolution_screen_1.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/hungrysharkevolution_screen_2.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/hungrysharkevolution_screen_3.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/hungrysharkevolution_screen_4.png"
+            ],
+            "versions": [
+                {
+                    "version": "14.8.2",
+                    "date": "2026-12-30T11:33:58+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V1/hungrysharkevolution.ipa",
+                    "size": 227195086,
+                    "buildVersion": null,
+                    "minOSVersion": "15.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/hungrysharkevolution_screen_1.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/hungrysharkevolution_screen_2.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/hungrysharkevolution_screen_3.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/hungrysharkevolution_screen_4.png"
+                    ]
+                }
+            ]
+        },
+        {
             "id": 1250848600,
             "name": "War Factory - Merge & Battle",
             "version": "1.2.4",
