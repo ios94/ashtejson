@@ -10,6 +10,54 @@
     "headerURL": "https://ashtemobile.site/logo.png",
     "apps": [
         {
+            "id": 1162496952,
+            "name": "Matchington Mansion",
+            "version": "1.217.0",
+            "size": 476924271,
+            "icon": "img/matchingtonmansion.jpg",
+            "badge": "",
+            "type": "games",
+            "install_url": "https://github.com/ios94/ashtejson/releases/download/V2/matchingtonmansion.ipa",
+            "download_url": "https://github.com/ios94/ashtejson/releases/download/V2/matchingtonmansion.ipa",
+            "bundleIdentifier": "com.matchington.mansion",
+            "marketplaceID": "",
+            "developerName": "AshteMobile",
+            "subtitle": "Awesome App",
+            "localizedDescription": "- Infinite Moves\n- Infinite Booster\n- Infinite Lives",
+            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/matchingtonmansion.jpg",
+            "tintColor": "#04ecfc",
+            "category": "games",
+            "screenshotURLs": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchingtonmansion_screen_1.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchingtonmansion_screen_2.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchingtonmansion_screen_3.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchingtonmansion_screen_4.png"
+            ],
+            "screenshots": [
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchingtonmansion_screen_1.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchingtonmansion_screen_2.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchingtonmansion_screen_3.png",
+                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchingtonmansion_screen_4.png"
+            ],
+            "versions": [
+                {
+                    "version": "1.217.0",
+                    "date": "2027-01-01T22:19:25+00:00",
+                    "localizedDescription": null,
+                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V2/matchingtonmansion.ipa",
+                    "size": 476924271,
+                    "buildVersion": null,
+                    "minOSVersion": "15.0",
+                    "screenshots": [
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchingtonmansion_screen_1.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchingtonmansion_screen_2.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchingtonmansion_screen_3.png",
+                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchingtonmansion_screen_4.png"
+                    ]
+                }
+            ]
+        },
+        {
             "id": 1803035251,
             "name": "Homescapes",
             "version": "9.4.101",
@@ -337228,54 +337276,6 @@
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/nightsurvivors_screen_2.png",
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/nightsurvivors_screen_3.png",
                         "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/nightsurvivors_screen_4.png"
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 1162496952,
-            "name": "Matchington",
-            "version": "1.213.0",
-            "size": 715713444,
-            "icon": "img/matchington.png",
-            "badge": "",
-            "type": "games",
-            "install_url": "https://github.com/ios94/ashtejson/releases/download/V6/matchington.ipa",
-            "download_url": "https://github.com/ios94/ashtejson/releases/download/V6/matchington.ipa",
-            "bundleIdentifier": "com.matchington.mansion",
-            "marketplaceID": "",
-            "developerName": "AshteMobile",
-            "subtitle": "Awesome App",
-            "localizedDescription": "- Infinite Moves\n- Infinite Booster\n- Infinite Lives\n\n- تحركات غير محدودة\n- الداعم لانهائي\n- حيوات لا نهائية",
-            "iconURL": "https://raw.githubusercontent.com/ios94/ashtejson/main/img/matchington.png",
-            "tintColor": "#04ecfc",
-            "category": "games",
-            "screenshotURLs": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchington_screen_1.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchington_screen_2.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchington_screen_3.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchington_screen_4.png"
-            ],
-            "screenshots": [
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchington_screen_1.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchington_screen_2.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchington_screen_3.png",
-                "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchington_screen_4.png"
-            ],
-            "versions": [
-                {
-                    "version": "1.213.0",
-                    "date": "2026-11-07T00:39:00+00:00",
-                    "localizedDescription": null,
-                    "downloadURL": "https://github.com/ios94/ashtejson/releases/download/V6/matchington.ipa",
-                    "size": 715713444,
-                    "buildVersion": null,
-                    "minOSVersion": "10.0",
-                    "screenshots": [
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchington_screen_1.png",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchington_screen_2.png",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchington_screen_3.png",
-                        "https://raw.githubusercontent.com/ios94/ashtejson/main/imgg/matchington_screen_4.png"
                     ]
                 }
             ]
